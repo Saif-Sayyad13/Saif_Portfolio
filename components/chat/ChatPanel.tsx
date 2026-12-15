@@ -31,6 +31,11 @@ const STARTER_PROMPTS: Record<Mode, string[]> = {
     'What do you do, in plain English?',
     'How do I reach Saif by email?',
   ],
+  qa: [
+    'How do you test Despion AI\'s RAG pipeline?',
+    'What automation testing do you run?',
+    'How do you handle edge cases in production?',
+  ],
 };
 
 /* ---------------------------------------------------------------- */
@@ -97,7 +102,7 @@ function renderMarkdown(content: string): React.ReactNode {
         const inline = (body: string): React.ReactNode => {
           const parts = body.split(/(`[^`]+`|\*\*[^*]+\*\*)/);
           return (
-            <span className="text-zinc-300 leading-relaxed">
+            <span className="text-92 leading-relaxed">
               {parts.map((part, j) => {
                 if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
                   return (
@@ -108,7 +113,7 @@ function renderMarkdown(content: string): React.ReactNode {
                 }
                 if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
                   return (
-                    <strong key={j} className="text-zinc-200 font-600">
+                    <strong key={j} className="text-92 font-700">
                       {part.slice(2, -2)}
                     </strong>
                   );

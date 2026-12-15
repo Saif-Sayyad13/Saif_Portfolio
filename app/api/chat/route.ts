@@ -18,7 +18,7 @@ function clientIp(req: Request): string {
 }
 
 function isMode(value: unknown): value is Mode {
-  return value === 'ai-ml' || value === 'dev' || value === 'support';
+  return value === 'ai-ml' || value === 'dev' || value === 'support' || value === 'qa';
 }
 
 export async function POST(req: Request) {

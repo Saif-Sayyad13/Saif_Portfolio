@@ -104,7 +104,7 @@ export default function TopologyMap({ accent }: { accent: string }) {
         </div>
       </div>
 
-      <div className="mt-12 rounded border border-white/10 bg-white/4 p-6 shadow">
+      <div className="mt-12 surface p-6 shadow">
         <h3 className="text-xs font-mono text-40 uppercase tracking-wider mb-4">RBAC matrix — Despion AI admin dashboard</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[11px] font-mono">

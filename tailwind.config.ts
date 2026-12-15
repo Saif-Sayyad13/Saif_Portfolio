@@ -11,18 +11,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: '#050508',
+        base: '#09090B',
         border: 'rgba(255, 255, 255, 0.08)',
-        panel: 'rgba(15, 15, 19, 0.6)',
+        panel: '#09090B',
+        card: '#111114',
         text: {
-          92: 'rgba(255, 255, 255, 0.92)',
-          64: 'rgba(255, 255, 255, 0.64)',
-          40: 'rgba(255, 255, 255, 0.40)',
+          92: '#F4F4F5',
+          64: '#A1A1AA',
+          40: '#71717A',
         },
         accent: {
           'ai-ml': '#7C8CFF',
           dev: '#3DDC97',
           support: '#FFB454',
+          qa: '#22D3EE',
         },
       },
       fontFamily: {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { profile, type Mode } from '@/data/profile';
 import { MODES } from '@/lib/mode-config';
 import { SITE_URL } from '@/lib/site';
+import { ResumePrint } from '@/components/resume/ResumePrint';
 
 export const dynamic = 'force-static';
 
@@ -151,14 +152,7 @@ export default async function ResumePage({
           </div>
         </section>
       </div>
-      <button
-        className="no-print"
-        onClick={() => {
-          if (typeof window !== 'undefined') window.print();
-        }}
-      >
-        Save as PDF
-      </button>
+      <ResumePrint />
     </>
   );
 }

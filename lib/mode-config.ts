@@ -1,4 +1,4 @@
-export type ModeId = 'ai-ml' | 'dev' | 'support';
+export type ModeId = 'ai-ml' | 'dev' | 'support' | 'qa';
 export type Mode = ModeId;
 
 export interface ModeConfig {
@@ -46,11 +46,23 @@ export const MODES: Record<ModeId, ModeConfig> = {
     visual: 'support-flow',
     resume: '/resume/support',
   },
+  qa: {
+    id: 'qa',
+    label: 'QA & Testing',
+    path: '/qa',
+    accent: '#22D3EE',
+    headline: 'I verify what ships — manually, automatically, and at the edge.',
+    summary:
+      'Manual testing, Playwright automation, API/RAG pipeline validation, edge-case debugging, and CI/CD quality gates. Shipping code that is verified, not just covered.',
+    visual: 'support-flow',
+    resume: '/resume/qa',
+  },
 };
 
 export function modeForPath(pathname: string): ModeId {
   if (pathname === '/dev') return 'dev';
   if (pathname === '/support') return 'support';
+  if (pathname === '/qa') return 'qa';
   return 'ai-ml';
 }
 

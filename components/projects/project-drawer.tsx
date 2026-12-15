@@ -49,13 +49,15 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
         aria-modal="true"
         aria-label={`${project.name} case study`}
       >
-        <div className="p-6 flex items-center justify-between border-b border-white/10">
+        {/* Sticky header: stays above the scrollable content so the title/subtitle
+            can never be hidden underneath the close bar. */}
+        <div className="sticky top-0 z-20 p-6 flex items-center justify-between border-b border-white/10 bg-base/90 backdrop-blur-md">
           <h2 className="text-xl font-display font-700 text-92">{project.name}</h2>
           <button onClick={onClose} className="rounded p-1.5 text-64 hover:text-92 hover:bg-white/10 transition" aria-label="Close case study">
             <X size={18} strokeWidth={2.5} />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-6 pt-16 pb-10">
           <div className="space-y-5">
             <div>
               <p className="text-[10px] font-mono text-40 uppercase tracking-wider mb-2">{project.status}</p>

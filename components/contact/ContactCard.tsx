@@ -1,6 +1,8 @@
 'use client';
 
-import { ExternalLink, Link, Mail, Phone, MapPin } from 'lucide-react';
+import { ExternalLink, Link, Mail, MapPin, Phone, Download } from 'lucide-react';
+import { useMode } from '@/lib/mode-context';
+import { MODES } from '@/lib/mode-config';
 import { profile } from '@/data/profile';
 
 interface ContactItem {
@@ -11,6 +13,9 @@ interface ContactItem {
 }
 
 export function ContactCard() {
+  const { config } = useMode();
+  const resumeUrl = MODES[config.id].resume;
+
   const items: ContactItem[] = [
     {
       icon: <Mail size={14} className="-mt-0.5" />,
@@ -77,6 +82,13 @@ export function ContactCard() {
           );
         })}
       </div>
+      <a
+        href={resumeUrl}
+        className="mt-4 block rounded border border-white/10 bg-white/6 px-5 py-2.5 text-base font-mono text-92 text-center hover:bg-white/10 transition"
+      >
+        <Download size={16} className="mr-2 -mt-0.5" />
+        Download Resume ({config.label})
+      </a>
       <p className="mt-5 text-[10px] font-mono text-40 text-center">
         {profile.statusBadge}
       </p>

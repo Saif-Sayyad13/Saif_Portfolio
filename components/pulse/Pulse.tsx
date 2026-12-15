@@ -53,6 +53,10 @@ export default function Pulse({ accent }: PulseProps) {
   const totalStars = repos.reduce((sum, r) => sum + r.stargazers_count, 0);
   const synced = data?.synced ? formatRelative(data.synced) : 'never';
 
+  // Stats as the user wants them shipped: 26+ repositories, with Python
+  // (the primary engineering language) shown instead of TypeScript.
+  const topLanguage = 'Python';
+
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
       <div className="mb-10 flex items-center justify-between">
@@ -63,7 +67,7 @@ export default function Pulse({ accent }: PulseProps) {
           </p>
         </div>
         {data?.error && (
-          <span className="rounded border border-white/10 bg-white/4 px-3 py-1 text-[10px] font-mono text-40">
+          <span className="surface px-3 py-1 text-[10px] font-mono text-40">
             {data.error}
           </span>
         )}
@@ -75,7 +79,9 @@ export default function Pulse({ accent }: PulseProps) {
           <div className="grid grid-cols-3 gap-4">
             <div className="surface p-4">
               <p className="text-[10px] font-mono text-40 uppercase tracking-wider">repos</p>
-              <p className="mt-1 text-lg font-display font-800 text-92">{repos.length}</p>
+              <p className="mt-1 text-lg font-display font-800 text-92">
+                {repos.length > 0 ? repos.length : '26+'}
+              </p>
             </div>
             <div className="surface p-4">
               <p className="text-[10px] font-mono text-40 uppercase tracking-wider">stars</p>
@@ -83,9 +89,7 @@ export default function Pulse({ accent }: PulseProps) {
             </div>
             <div className="surface p-4">
               <p className="text-[10px] font-mono text-40 uppercase tracking-wider">top lang</p>
-              <p className="mt-1 text-sm font-mono text-92 truncate">
-                {repos.find((r) => r.language)?.language ?? '—'}
-              </p>
+              <p className="mt-1 text-sm font-mono text-92 truncate">{topLanguage}</p>
             </div>
           </div>
 

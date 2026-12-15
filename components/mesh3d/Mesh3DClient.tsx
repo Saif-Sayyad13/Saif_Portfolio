@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
-type Mode = 'ai-ml' | 'dev' | 'support';
+type Mode = 'ai-ml' | 'dev' | 'support' | 'qa';
 
 const NODE_COUNT = 450; // subtle decorative mesh, well under the ~1,500 node ceiling
 const NEIGHBORS = 1; // each node links to at most one near neighbour

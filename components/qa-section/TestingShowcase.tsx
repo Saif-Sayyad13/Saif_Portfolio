@@ -29,7 +29,7 @@ const PILLARS = [
 
 export function TestingShowcase() {
   return (
-    <section className="border-t border-white/5 bg-white/3 py-16">
+    <section className="border-t border-white/5 py-16">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-12">
           <p className="text-[10px] font-mono text-40 uppercase tracking-widest">qa / testing</p>
@@ -46,7 +46,7 @@ export function TestingShowcase() {
           {PILLARS.map((pillar) => (
             <div
               key={pillar.id}
-              className="rounded border border-white/10 bg-white/4 p-6 shadow"
+              className="surface p-6 shadow"
             >
               <div className="flex items-center gap-2 mb-4">
                 <span className="w-1 h-4 bg-white/12" />

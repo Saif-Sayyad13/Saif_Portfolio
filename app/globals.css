@@ -3,19 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --color-base: #050508;
-  --color-base-deep: #020204;
-  --color-obsidian: #0a0a0b;
-  --color-charcoal: #0f0f13;
+  --color-base: #09090B;
+  --color-base-deep: #050507;
+  --color-obsidian: #09090B;
+  --color-charcoal: #111114;
   --color-midnight: #0b0e16;
-  --color-surface: #0d0d11;
-  --color-text-92: rgba(255, 255, 255, 0.95);
-  --color-text-80: rgba(255, 255, 255, 0.80);
-  --color-text-64: rgba(255, 255, 255, 0.60);
-  --color-text-40: rgba(255, 255, 255, 0.40);
-  --color-border: rgba(255, 255, 255, 0.10);
-  --color-border-strong: rgba(255, 255, 255, 0.20);
-  --color-panel: #0a0a0b;
+  --color-surface: #111114;
+  --color-text-92: #F4F4F5;
+  --color-text-80: #E4E4E7;
+  --color-text-64: #A1A1AA;
+  --color-text-40: #71717A;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-panel: #09090B;
   --radius: 10px;
   --shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7);
   --shadow-sm: 0 4px 12px -4px rgba(0, 0, 0, 0.5);

@@ -33,6 +33,8 @@ const MODE_GUIDANCE: Record<Mode, string> = {
     'The visitor is in Developer mode. Focus on architecture, backends (FastAPI), PostgreSQL, Docker, deployment (Oracle Cloud, Vercel, Render), and code-level decisions.',
   support:
     'The visitor is in Support & Solutions mode. Keep it in plain English, avoid jargon, and explain backend/ML concepts so a non-technical stakeholder can understand.',
+  qa:
+    'The visitor is in QA & Testing mode. Talk about manual testing, Playwright automation, API and RAG pipeline validation, edge cases, and CI/CD quality gates in practical, no-nonsense terms.',
 };
 
 export function systemPrompt(mode: Mode): string {
@@ -83,6 +85,14 @@ const PROJECTS_BY_ID: Record<string, { name: string; line: string }> = {
     name: 'Skin Tone Detection & Recommendation',
     line: 'IEEE-published computer vision research: a CNN classifying skin tone and recommending skincare, trained on 23,000+ UTKFace images across 5 classes, reaching 81.12% accuracy.',
   },
+  'deepcolor': {
+    name: 'DeepColor',
+    line: 'live-deployed AI photo colorization for black-and-white photos.',
+  },
+  'event-loop-debugger': {
+    name: 'JavaScript Event Loop Debugger',
+    line: 'an interactive call-stack tracer visualizing the Call Stack, Web APIs, Microtask Queue, and Callback Queue in real time.',
+  },
 };
 
 export function offlineReply(message: string, mode: Mode): string {
@@ -115,6 +125,7 @@ export function offlineReply(message: string, mode: Mode): string {
     'ai-ml': "I'm in AI/ML mode. Ask me about Despion AI (RAG), HealthBridge AI, or the IEEE-published skin-tone CNN.",
     dev: "I'm in Developer mode. Ask me about Saif's FastAPI backends, Docker deployments, or Oracle Cloud / Vercel / Render infrastructure.",
     support: "I'm in Support mode. Ask me in plain English about Despion AI, HealthBridge AI, or how to reach Saif.",
+    qa: "I'm in QA mode. Ask me about Playwright automation, API/RAG pipeline validation, edge cases, or CI/CD quality gates.",
   };
   return modeFallback[mode];
 }

@@ -9,7 +9,7 @@ const Mesh3DClient = dynamic(
   { ssr: false, loading: () => <MeshFallback accent="#7C8CFF" /> }
 );
 
-export type Mode = 'ai-ml' | 'dev' | 'support';
+export type Mode = 'ai-ml' | 'dev' | 'support' | 'qa';
 
 export default function Mesh3D({ mode, accent }: { mode: Mode; accent: string }) {
   const ref = useRef<HTMLDivElement>(null);

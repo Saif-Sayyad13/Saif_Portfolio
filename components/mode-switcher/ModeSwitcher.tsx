@@ -5,12 +5,13 @@ import { useMode } from '@/lib/mode-context';
 import { useRouter } from 'next/navigation';
 import { MODES, type Mode } from '@/lib/mode-config';
 import { motion } from 'framer-motion';
-import { Monitor, Layers, Headphones } from 'lucide-react';
+import { Monitor, Layers, Headphones, ClipboardCheck } from 'lucide-react';
 
 const ICONS: Record<string, React.ReactNode> = {
   'ai-ml': <Monitor size={15} className="-mt-0.5" />,
   dev: <Layers size={15} className="-mt-0.5" />,
   support: <Headphones size={15} className="-mt-0.5" />,
+  qa: <ClipboardCheck size={15} className="-mt-0.5" />,
 };
 
 export function ModeSwitcher({ className }: { className?: string }) {

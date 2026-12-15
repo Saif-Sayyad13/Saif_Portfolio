@@ -9,6 +9,7 @@ import SupportFlow from '@/components/support-flow/SupportFlow';
 import { BentoGrid } from '@/components/projects/bento-grid';
 import { TestingShowcase } from '@/components/qa-section/TestingShowcase';
 import Pulse from '@/components/pulse/Pulse';
+import { LifeChapters } from '@/components/life-chapters/LifeChapters';
 import { type Mode } from '@/data/profile';
 
 const mode: Mode = 'support';
@@ -40,6 +41,7 @@ export default async function SupportPage({
       <BentoGrid mode={mode} openProjectId={project} />
       <TestingShowcase />
       <Pulse accent={MODES[mode].accent} />
+      <LifeChapters />
     </>
   );
 }
