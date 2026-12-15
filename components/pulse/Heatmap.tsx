@@ -63,11 +63,12 @@ export default function Heatmap({ contributions, accent }: HeatmapProps) {
                 <div
                   key={day.date}
                   className="w-2 h-2 rounded-sm"
+                  role="img"
+                  aria-label={`${day.count} contribution${day.count !== 1 ? 's' : ''} on ${day.date}`}
                   style={{
                     backgroundColor: day.count > 0 ? accent : '#161b19',
                     opacity: day.count > 0 ? 0.9 : 1,
                   }}
-                  title={`${day.count} contribution${day.count !== 1 ? 's' : ''} on ${day.date}`}
                 />
               ))}
             </div>

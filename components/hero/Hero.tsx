@@ -8,6 +8,7 @@ import { profile } from '@/data/profile';
 import Mesh3D from '@/components/mesh3d/Mesh3D';
 import CopyButton from '@/components/ui/copy-button';
 import { ChatPanel } from '@/components/chat/ChatPanel';
+import { ContactCard } from '@/components/contact/ContactCard';
 
 export function Hero() {
   const { config } = useMode();
@@ -75,6 +76,7 @@ export function Hero() {
           <div className="text-[10px] font-mono text-40 uppercase tracking-wider">
             ● available for hire · b.tech ai '26
           </div>
+          <ContactCard />
         </div>
       </div>
     </section>
