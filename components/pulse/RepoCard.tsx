@@ -26,7 +26,7 @@ export default function RepoCard({ repo, accent }: RepoCardProps) {
   const lang = repo.language;
 
   return (
-    <article className="rounded border border-white/10 bg-white/5 p-5 shadow transition group hover:bg-white/8">
+    <article className="surface p-5 shadow transition group hover:bg-white/5">
       <div className="flex items-start justify-between mb-3">
         <a
           href={repo.html_url}

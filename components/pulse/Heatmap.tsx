@@ -51,13 +51,13 @@ export default function Heatmap({ contributions, accent }: HeatmapProps) {
   const total = contributions.reduce((sum, d) => sum + d.count, 0);
 
   return (
-    <section className="rounded border border-white/10 bg-white/4 p-6 shadow">
+    <section className="surface p-6 shadow">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-xs font-mono text-40 uppercase tracking-wider">contributions</h3>
         <p className="text-lg font-display font-800 text-92">{total}+</p>
       </div>
       {weeks.length === 0 ? (
-        <div className="h-24 flex items-center justify-center rounded bg-white/3">
+        <div className="h-24 flex items-center justify-center rounded border border-white/5 bg-white/5">
           <p className="text-[11px] font-mono text-64">No contribution data available</p>
         </div>
       ) : (

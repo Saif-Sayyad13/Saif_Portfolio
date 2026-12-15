@@ -43,10 +43,7 @@ export function ContactCard() {
   ];
 
   return (
-    <section
-      className="rounded border border-white/10 bg-white/4 p-6 shadow"
-      aria-labelledby="contact-card-heading"
-    >
+    <section className="surface p-6 shadow" aria-labelledby="contact-card-heading">
       <h2
         id="contact-card-heading"
         className="text-xs font-mono text-40 uppercase tracking-widest mb-4"

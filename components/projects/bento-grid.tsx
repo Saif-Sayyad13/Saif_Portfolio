@@ -35,7 +35,7 @@ export function BentoGrid({ mode, openProjectId }: { mode: Mode; openProjectId?:
             <div
               key={project.id}
               className={
-                'rounded border border-white/10 bg-white/5 shadow' +
+                'surface shadow' +
                 (isLead ? ' md:col-span-2 md:row-span-2' : ' md:col-span-2 md:row-span-1')
               }
             >
@@ -46,7 +46,7 @@ export function BentoGrid({ mode, openProjectId }: { mode: Mode; openProjectId?:
       </div>
 
       {openProjectId && !openProject && (
-        <div className="mb-6 rounded border border-white/10 bg-white/4 p-6 shadow text-center">
+        <div className="mb-6 surface p-6 shadow text-center">
           <p className="text-[10px] font-mono text-40 uppercase tracking-wider mb-2">project not found</p>
           <p className="text-64 text-sm font-mono">The requested case study isn't available. Browse the cards above.</p>
         </div>

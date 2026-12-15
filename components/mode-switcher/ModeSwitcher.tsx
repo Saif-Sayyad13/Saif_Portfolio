@@ -48,7 +48,7 @@ export function ModeSwitcher({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-white/4 border border-white/10 shadow',
+        'inline-flex items-center gap-1 px-2 py-1.5 rounded-xl surface shadow',
         className
       )}
       role="segmented-control"

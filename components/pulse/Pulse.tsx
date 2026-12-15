@@ -73,15 +73,15 @@ export default function Pulse({ accent }: PulseProps) {
         {/* Stats + repos */}
         <div className="flex-1 lg:w-3/5 space-y-6">
           <div className="grid grid-cols-3 gap-4">
-            <div className="rounded border border-white/10 bg-white/4 p-4">
+            <div className="surface p-4">
               <p className="text-[10px] font-mono text-40 uppercase tracking-wider">repos</p>
               <p className="mt-1 text-lg font-display font-800 text-92">{repos.length}</p>
             </div>
-            <div className="rounded border border-white/10 bg-white/4 p-4">
+            <div className="surface p-4">
               <p className="text-[10px] font-mono text-40 uppercase tracking-wider">stars</p>
               <p className="mt-1 text-lg font-display font-800 text-92">{totalStars}</p>
             </div>
-            <div className="rounded border border-white/10 bg-white/4 p-4">
+            <div className="surface p-4">
               <p className="text-[10px] font-mono text-40 uppercase tracking-wider">top lang</p>
               <p className="mt-1 text-sm font-mono text-92 truncate">
                 {repos.find((r) => r.language)?.language ?? '—'}
@@ -89,7 +89,7 @@ export default function Pulse({ accent }: PulseProps) {
             </div>
           </div>
 
-          <div className="rounded border border-white/10 bg-white/4 p-6 shadow">
+          <div className="surface p-6 shadow">
             <h3 className="text-xs font-mono text-40 uppercase tracking-wider mb-4">recent activity</h3>
             {loading ? (
               <div className="space-y-3">

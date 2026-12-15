@@ -9,26 +9,26 @@ export function ProofStrip() {
   return (
     <section className="border-t border-white/5 bg-white/3">
       <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-6 items-start">
-        <div className="rounded border border-white/10 bg-white/4 p-6 shadow">
+        <div className="surface p-6 shadow">
           <p className="text-[10px] font-mono text-40 uppercase tracking-widest mb-2">publication</p>
           <p className="text-lg font-display font-700 text-92 leading-tight">
             {ieee?.name}
           </p>
           <p className="mt-3 text-[11px] font-mono text-64">{ieee?.tagline}</p>
         </div>
-        <div className="rounded border border-white/10 bg-white/4 p-6 shadow">
+        <div className="surface p-6 shadow">
           <p className="text-[10px] font-mono text-40 uppercase tracking-widest mb-2">competition</p>
           <p className="text-lg font-display font-700 text-92 leading-tight">
             Mood Indigo 2025 · IIT Bombay
           </p>
           <p className="mt-3 text-[11px] font-mono text-64">Rank #12 across Asia</p>
         </div>
-        <div className="rounded border border-white/10 bg-white/4 p-6 shadow">
+        <div className="surface p-6 shadow">
           <p className="text-[10px] font-mono text-40 uppercase tracking-widest mb-2">live deployments</p>
           <p className="text-3xl font-display font-800 text-92">{live}</p>
           <p className="mt-3 text-[11px] font-mono text-64">Despion AI · HealthBridge AI</p>
         </div>
-        <div className="rounded border border-white/10 bg-white/4 p-6 shadow flex flex-col justify-between">
+        <div className="surface p-6 shadow flex flex-col justify-between">
           <div>
             <p className="text-[10px] font-mono text-40 uppercase tracking-widest mb-2">availability</p>
             <p className="text-lg font-display font-700 text-92">{profile.statusBadge}</p>

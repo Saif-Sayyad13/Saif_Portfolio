@@ -19,7 +19,7 @@ export function StickyDock() {
 
   return (
     <nav
-      className="fixed right-6 bottom-6 z-40 flex flex-col gap-1.5 px-2.5 py-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm shadow"
+      className="fixed right-6 bottom-6 z-40 flex flex-col gap-1.5 px-2.5 py-3 rounded-xl surface shadow"
       aria-label="Mode dock"
     >
       {Object.values(MODES).map((m) => {

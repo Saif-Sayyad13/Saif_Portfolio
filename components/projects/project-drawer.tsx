@@ -44,7 +44,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
       />
       <div
         ref={drawerRef}
-        className="fixed right-0 top-0 bottom-0 z-50 w-full md:w-[460px] bg-white/6 border border-white/10 shadow-2xl flex flex-col"
+        className="fixed right-0 top-0 bottom-0 z-50 w-full md:w-[480px] bg-obsidian border border-white/10 shadow-2xl flex flex-col"
         role="dialog"
         aria-modal="true"
         aria-label={`${project.name} case study`}
@@ -78,7 +78,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
                 <h3 className="text-xs font-mono text-40 uppercase tracking-wider mb-3">key metrics</h3>
                 <div className="grid grid-cols-2 gap-3">
                   {project.metrics.map((m) => (
-                    <div key={m.label} className="rounded border border-white/10 bg-white/4 p-3">
+                    <div key={m.label} className="surface p-3">
                       <p className="text-[9px] font-mono text-40 uppercase tracking-wider">{m.label}</p>
                       <p className="mt-0.5 text-lg font-display font-800 text-92">{m.value}</p>
                     </div>
@@ -103,7 +103,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener"
-                className="flex-1 rounded border border-white/10 bg-white/6 px-5 py-2.5 text-base font-mono text-92 text-center hover:bg-white/8 transition"
+                className="flex-1 rounded border border-white/10 bg-white/6 px-5 py-2.5 text-base font-mono text-92 text-center hover:bg-white/10 transition"
               >
                 <ExternalLink size={16} className="mr-2 -mt-0.5" /> Live Demo
               </a>
@@ -113,7 +113,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener"
-                className="flex-1 rounded border border-white/10 bg-white/6 px-5 py-2.5 text-base font-mono text-92 text-center hover:bg-white/8 transition"
+                className="flex-1 rounded border border-white/10 bg-white/6 px-5 py-2.5 text-base font-mono text-92 text-center hover:bg-white/10 transition"
               >
                 <Link size={16} className="mr-2 -mt-0.5" /> Repo
               </a>

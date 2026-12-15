@@ -39,7 +39,7 @@ export default function ProjectCard({ project, accent, open }: ProjectCardProps)
     <article
       ref={cardRef}
       className={cn(
-        'relative rounded border border-white/10 bg-white/4 p-5 shadow transition group cursor-pointer select-none',
+        'relative rounded border border-white/10 p-5 shadow transition group cursor-pointer select-none',
         open ? 'ring-2 ring-white/30' : ''
       )}
       onClick={openDrawer}

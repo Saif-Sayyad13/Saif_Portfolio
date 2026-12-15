@@ -38,7 +38,7 @@ export default function RAGVisualizer({ accent }: { accent: string }) {
                 }}
                 className={cnEl(
                   'relative w-14 h-14 rounded-full border flex items-center justify-center transition-all',
-                  isActive ? 'bg-white/6 shadow' : 'bg-white/3 hover:bg-white/6 border-white/10 hover:border-white/20'
+                  isActive ? 'bg-white/8 shadow' : 'bg-white/5 hover:bg-white/8 border-white/10 hover:border-white/20'
                 )}
                 aria-pressed={isActive}
               >
@@ -60,7 +60,7 @@ export default function RAGVisualizer({ accent }: { accent: string }) {
         })}
       </div>
 
-      <div className="rounded border border-white/10 bg-white/4 p-8 shadow space-y-6">
+      <div className="surface p-6 shadow space-y-6">
         <div className="flex flex-col md:flex-row gap-6 items-start">
           <div className="flex-1">
             <h3 className="text-sm font-mono text-40 uppercase tracking-wider mb-3">
@@ -71,7 +71,7 @@ export default function RAGVisualizer({ accent }: { accent: string }) {
             </p>
           </div>
           <div className="flex-1">
-            <div className="rounded border border-white/10 bg-white/3 p-5">
+            <div className="surface p-5">
               <p className="text-[10px] font-mono text-40 uppercase tracking-wider mb-3">cnn research metrics</p>
               <div className="grid grid-cols-2 gap-4">
                 <div>
