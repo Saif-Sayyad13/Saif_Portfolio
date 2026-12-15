@@ -6,7 +6,7 @@ import * as THREE from 'three';
 
 type Mode = 'ai-ml' | 'dev' | 'support';
 
-const NODE_COUNT = 700; // well under the ~1,500 node ceiling
+const NODE_COUNT = 450; // subtle decorative mesh, well under the ~1,500 node ceiling
 const NEIGHBORS = 1; // each node links to at most one near neighbour
 const MAX_EDGE_DIST = 1.0; // never draw long diagonals across the view
 
@@ -223,10 +223,10 @@ function MeshScene({ mode, accent, paused }: Mesh3DClientProps) {
       lineAttr.needsUpdate = true;
     }
 
-    // Slow, subtle rotation so the mesh stays decorative behind the content.
+    // Very slow, subtle rotation so the mesh stays decorative behind the content.
     if (sceneRef.current) {
-      sceneRef.current.rotation.y += 0.0002;
-      sceneRef.current.rotation.x += 0.0001;
+      sceneRef.current.rotation.y += 0.00004;
+      sceneRef.current.rotation.x += 0.00002;
     }
   });
 
@@ -234,10 +234,10 @@ function MeshScene({ mode, accent, paused }: Mesh3DClientProps) {
     <>
       <mesh ref={pointsRef} geometry={pointsGeo}>
         <pointsMaterial
-          size={0.018}
+          size={0.016}
           vertexColors
           transparent
-          opacity={0.3}
+          opacity={0.14}
           sizeAttenuation
           depthWrite={false}
         />
@@ -246,7 +246,7 @@ function MeshScene({ mode, accent, paused }: Mesh3DClientProps) {
         <lineBasicMaterial
           color={new THREE.Color(accent)}
           transparent
-          opacity={0.12}
+          opacity={0.05}
           depthWrite={false}
         />
       </lineSegments>

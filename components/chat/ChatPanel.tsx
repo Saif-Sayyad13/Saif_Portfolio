@@ -196,7 +196,7 @@ export function ChatPanel() {
                 <div className="flex gap-1.5 justify-center">
                   {[1, 2, 3].map((d) => (
                     <div
-                      key={d}
+                      key={`pulse-${d}`}
                       className="w-1 h-1.5 rounded-full bg-64 animate-pulse"
                       style={{ animationDelay: `${d * 0.15}s` }}
                     />

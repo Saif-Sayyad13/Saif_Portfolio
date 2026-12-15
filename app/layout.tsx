@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { ModeProvider } from '@/lib/mode-context';
 import Boot from '@/components/boot/Boot';
@@ -7,14 +7,13 @@ import { SITE_URL } from '@/lib/site';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
 import { HiddenTerminal } from '@/components/hidden-terminal/HiddenTerminal';
 
-const spaceGrotesk = Space_Grotesk({
-  variable: '--font-space-grotesk',
+const plexSans = IBM_Plex_Sans({
+  variable: '--font-ibm-plex-sans',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
 });
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'], weight: ['400', '500', '600'] });
-const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
+const plexMono = IBM_Plex_Mono({
+  variable: '--font-ibm-plex-mono',
   subsets: ['latin'],
   weight: ['400', '500'],
 });
@@ -37,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.className} ${inter.className} ${jetbrainsMono.className}`}>
+    <html lang="en" className={`${plexSans.className} ${plexMono.className}`}>
       <body className="bg-base text-92 antialiased">
         <a href="#main-content" className="skip-link">
           Skip to content

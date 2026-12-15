@@ -27,7 +27,7 @@ const printCss = `
   @page { size: A4; margin: 18mm 16mm; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
-    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-ibm-plex-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 10.5pt;
     line-height: 1.45;
     color: #0b0b0f;

@@ -4,13 +4,16 @@
 
 :root {
   --color-base: #050508;
+  --color-base-deep: #020204;
+  --color-charcoal: #0a0a0f;
+  --color-midnight: #0b0e16;
   --color-text-92: rgba(255, 255, 255, 0.92);
   --color-text-64: rgba(255, 255, 255, 0.64);
   --color-text-40: rgba(255, 255, 255, 0.40);
   --color-border: rgba(255, 255, 255, 0.08);
   --color-panel: rgba(15, 15, 19, 0.6);
   --radius: 10px;
-  --shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+  --shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
   --accent-ai-ml: #7c8cff;
   --accent-dev: #3ddc97;
   --accent-support: #ffb454;
@@ -24,7 +27,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-ibm-plex-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--color-text-92);
   background: var(--color-base);
   overflow-x: hidden;

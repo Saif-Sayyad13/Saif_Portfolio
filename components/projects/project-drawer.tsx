@@ -44,7 +44,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
       />
       <div
         ref={drawerRef}
-        className="fixed right-0 top-0 bottom-0 z-50 w-full md:w-[420px] bg-white/8 border-l border-white/10 shadow-2xl flex flex-col"
+        className="fixed right-0 top-0 bottom-0 z-50 w-full md:w-[460px] bg-white/6 border border-white/10 shadow-2xl flex flex-col"
         role="dialog"
         aria-modal="true"
         aria-label={`${project.name} case study`}

@@ -7,6 +7,7 @@ import { StickyDock } from '@/components/mode-switcher/StickyDock';
 import { ProofStrip } from '@/components/proof-strip/ProofStrip';
 import RAGVisualizer from '@/components/rag-visualizer/RAGVisualizer';
 import { BentoGrid } from '@/components/projects/bento-grid';
+import { TestingShowcase } from '@/components/qa-section/TestingShowcase';
 import Pulse from '@/components/pulse/Pulse';
 import { type Mode } from '@/data/profile';
 import { ContactCard } from '@/components/contact/ContactCard';
@@ -38,6 +39,7 @@ export default async function AiMlPage({
       <ProofStrip />
       <RAGVisualizer accent={MODES[mode].accent} />
       <BentoGrid mode={mode} openProjectId={project} />
+      <TestingShowcase />
       <Pulse accent={MODES[mode].accent} />
       <section id="contact" className="relative bg-base border-t border-white/5 py-24">
         <div className="max-w-7xl mx-auto px-6">
