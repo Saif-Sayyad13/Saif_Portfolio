@@ -15,6 +15,7 @@ interface ProjectCardProps {
 const STATUS_VARIANTS: Record<string, { label: string; bg: string; text: string; border: string }> = {
   Live: { label: 'LIVE', bg: '#3DDC97/12', text: '#3DDC97', border: '#3DDC97/40' },
   Published: { label: 'IEEE PUBLISHED', bg: '#7C8CFF/12', text: '#7C8CFF', border: '#7C8CFF/40' },
+  'v1 Live': { label: 'v1 LIVE', bg: '#3DDC97/12', text: '#3DDC97', border: '#3DDC97/40' },
   Interactive: { label: 'INTERACTIVE', bg: '#22D3EE/12', text: '#22D3EE', border: '#22D3EE/40' },
 };
 

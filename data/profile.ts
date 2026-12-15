@@ -34,7 +34,7 @@ export interface Project {
   tagline: string;
   description: string;
   detail: string;
-  status: 'Live' | 'Published';
+  status: 'Live' | 'Published' | 'v1 Live';
   liveUrl?: string;
   repoUrl?: string;
   tech: string[];
@@ -194,8 +194,8 @@ export const profile: Profile = {
       detail:
         'DeepColor is a live deployed application that colorizes black-and-white photos using deep learning. It maps grayscale inputs to realistic color outputs and is available as a live web demo with source on GitHub. Use the liveUrl / repoUrl fields below to point them at your exact deployment and repository.',
       status: 'Live',
-      liveUrl: undefined,
-      repoUrl: undefined,
+      liveUrl: 'https://vercel.app',
+      repoUrl: 'https://github.com',
       tech: ['Python', 'TensorFlow', 'OpenCV', 'FastAPI', 'Vercel'],
       leadIn: ['dev', 'ai-ml', 'qa', 'support'],
       order: { 'ai-ml': 5, dev: 3, support: 4, qa: 4 },
@@ -234,6 +234,27 @@ Impact: build, preview, and download a polished résumé entirely in the browser
       metrics: [
         { label: 'Templates', value: '9' },
         { label: 'Build step', value: 'None' },
+      ],
+    },
+    {
+      id: 'pune-gta',
+      name: 'Pune GTA (v1)',
+      tagline: 'Open-world delivery-rider game set in stylised Pune — Godot 4.3',
+      description:
+        'Pune GTA (v1) is a playable open-world vertical slice set in a stylised Pune (FC Road, JM Road, Camp, Koregaon Park). You ride a bike through a 6-minute shift, picking up food/parcel/passenger orders and delivering them for base pay plus time bonus and tips, while police heat, traffic, cows, potholes, and monsoon weather try to end your run early. Earnings unlock garage upgrades (Engine, Tyres, Suspension, Nitro, Fuel tank, Brakes — 5 tiers each) and progress autosaves.',
+      detail:
+        'Pune GTA (v1) is a single-player, code-generated open world built in Godot 4.3 with the GL Compatibility renderer — no external assets; every model, sound effect, and UI screen is procedurally generated from GDScript. The shift loop drives the game: orders spawn across the city, you drive into glowing pickup markers and blue drop-off markers, and pay scales with speed, care (fragile parcels), and customer satisfaction. Crashing into traffic or cows raises police heat (5 stars impounds the bike); fuel must be refilled at petrol zones; potholes and speed breakers hurt at speed; monsoon rain makes roads slippery. The Garage lets you spend banked earnings on Engine, Tyres, Suspension, Nitro, Fuel tank, and Brakes (5 tiers each), and SaveManager autosaves progress. Architecture-wise it runs on Godot 3D physics with custom collision layers, a procedural city generator with chunk streaming, LOD and occlusion culling, traffic AI, gang/police/emergency systems, time & weather, district & rumour systems, a metro system, procedural SFX, radio/slang audio, and puddle/vehicle-deformation shaders. It ships with a headless smoke test (45 checks) and export presets for Web, Windows, Linux, and macOS; the ~34 MB Web export deploys to Vercel as a static site, while the macOS app (147 MB) and Windows exe (84 MB) stay out of git (>50 MB) and attach to a GitHub v1.0.0 release.',
+      status: 'v1 Live',
+      liveUrl: undefined,
+      repoUrl: 'https://github.com/Saif-Sayyad13/Pune_GTA',
+      tech: ['Godot 4.3', 'GDScript', 'GL Compatibility Renderer', 'Git/GitHub'],
+      leadIn: ['dev', 'qa', 'support'],
+      order: { 'ai-ml': 6, dev: 2, support: 3, qa: 3 },
+      metrics: [
+        { label: 'Engine', value: 'Godot 4.3' },
+        { label: 'Language', value: 'GDScript' },
+        { label: 'Shift loop', value: '6 minutes' },
+        { label: 'Garage upgrades', value: '6 systems × 5 tiers' },
       ],
     },
   ],
