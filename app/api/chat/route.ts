@@ -1,12 +1,54 @@
 import { NextResponse } from 'next/server';
+import { chatEngine } from '@/lib/chat';
+import { type Mode } from '@/data/profile';
 
-// Phase 1 stub. Implemented for real in Phase 5 (Saif-AI chatbot with Groq ->
-// Gemini -> offline fallback engine, rate limiting, mode-aware chips).
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
-export async function POST() {
+function clientIp(req: Request): string {
+  const forwarded = req.headers.get('x-forwarded-for');
+  if (forwarded) return forwarded.split(',')[0].trim();
+  const real = req.headers.get('x-real-ip');
+  if (real) return real;
+  return 'unknown';
+}
+
+function isMode(value: unknown): value is Mode {
+  return value === 'ai-ml' || value === 'dev' || value === 'support';
+}
+
+export async function POST(req: Request) {
+  const ip = clientIp(req);
+  let body: { message?: unknown; mode?: unknown };
+  try {
+    body = (await req.json()) as { message?: unknown; mode?: unknown };
+  } catch {
+    return NextResponse.json(
+      { error: 'Invalid JSON body.', ok: false },
+      { status: 400 },
+    );
+  }
+
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
+  const mode: Mode = isMode(body.mode) ? body.mode : 'ai-ml';
+
+  if (!message) {
+    return NextResponse.json(
+      { error: 'Message is required.', ok: false },
+      { status: 400 },
+    );
+  }
+
+  const result = await chatEngine({ message, mode, ip });
+
+  const status = result.rateLimited ? 429 : 200;
   return NextResponse.json(
-    { reply: 'Chat backend wired in Phase 5.', ok: true },
-    { status: 200 }
+    {
+      reply: result.reply,
+      ok: result.ok,
+      source: result.source,
+      rateLimited: !!result.rateLimited,
+    },
+    { status },
   );
 }
