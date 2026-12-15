@@ -30,8 +30,8 @@ export default function TopologyMap({ accent }: { accent: string }) {
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
       <div className="mb-10">
-        <h2 className="text-2xl font-display font-800 text-92 tracking-tight">System topology</h2>
-        <p className="mt-2 text-64 text-lg leading-relaxed">
+        <h2 className="text-2xl font-display font-800 text-zinc-100 tracking-tight">System topology</h2>
+        <p className="mt-2 text-zinc-300 text-lg leading-relaxed">
           How Despion AI and HealthBridge AI move from code to production.
         </p>
       </div>
@@ -40,7 +40,7 @@ export default function TopologyMap({ accent }: { accent: string }) {
         <svg
           width="100%"
           height="100%"
-          className="text-64"
+          className="text-zinc-300"
           style={{ maxWidth: '700px', margin: '0 auto' }}
         >
           {EDGES.map((e) => {
@@ -54,16 +54,16 @@ export default function TopologyMap({ accent }: { accent: string }) {
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke="currentColor"
-                strokeOpacity={active ? 0.9 : 0.15}
-                strokeWidth={active ? 2 : 1}
+                stroke="#F4F4F5"
+                strokeOpacity={active ? 0.9 : 0.5}
+                strokeWidth={active ? 2 : 1.5}
                 markerEnd="url(#arrow)"
               />
             );
           })}
           <defs>
             <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="currentColor" />
+              <polygon points="0 0, 8 3, 0 6" fill="#F4F4F5" />
             </marker>
           </defs>
           {NODES.map((n) => {
@@ -78,11 +78,11 @@ export default function TopologyMap({ accent }: { accent: string }) {
                 <circle
                   cx={n.x}
                   cy={n.y}
-                  r={active ? 20 : 16}
-                  fill={active ? accent : 'transparent'}
-                  stroke="currentColor"
-                  strokeOpacity={active ? 1 : 0.35}
-                  strokeWidth={2}
+                  r={active ? 22 : 18}
+                  fill={active ? accent : '#0C0C0F'}
+                  stroke="#F4F4F5"
+                  strokeOpacity={active ? 1 : 0.7}
+                  strokeWidth={2.5}
                 />
                 <text
                   x={n.x}
@@ -90,8 +90,9 @@ export default function TopologyMap({ accent }: { accent: string }) {
                   textAnchor="middle"
                   fontSize="10"
                   fontFamily="monospace"
-                  fillOpacity={active ? 1 : 0.6}
-                  fontWeight={active ? 700 : 400}
+                  fill="#F4F4F5"
+                  fontWeight={active ? 800 : 700}
+                  opacity={active ? 1 : 0.9}
                 >
                   {n.label}
                 </text>
@@ -99,26 +100,28 @@ export default function TopologyMap({ accent }: { accent: string }) {
             );
           })}
         </svg>
-        <div className="absolute bottom-8 left-8 text-[10px] font-mono text-40 uppercase tracking-wider">
+        <div className="absolute bottom-8 left-8 text-[10px] font-mono font-bold text-zinc-300 uppercase tracking-wider">
           Hover a node to trace its data flow
         </div>
       </div>
 
-      <div className="mt-12 surface p-6 shadow">
-        <h3 className="text-xs font-mono text-40 uppercase tracking-wider mb-4">RBAC matrix — Despion AI admin dashboard</h3>
+      <div className="mt-12 surface p-6 shadow border border-white/15">
+        <h3 className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-wider mb-4">
+          RBAC matrix — Despion AI admin dashboard
+        </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[11px] font-mono">
             <thead>
-              <tr className="border-b border-white/10 mb-4">
-                <th className="pb-2 text-40 font-700 uppercase tracking-wider">Role</th>
-                <th className="pb-2 text-40 font-700 uppercase tracking-wider">Can do</th>
+              <tr className="border-b border-white/15 mb-4">
+                <th className="pb-2 text-zinc-400 font-bold uppercase tracking-wider">Role</th>
+                <th className="pb-2 text-zinc-400 font-bold uppercase tracking-wider">Can do</th>
               </tr>
             </thead>
             <tbody>
               {RBAC.map(([role, can]) => (
-                <tr key={role} className="border-b border-white/5 last:border-0">
-                  <td className="py-3 text-92">{role}</td>
-                  <td className="py-3 text-64">{can}</td>
+                <tr key={role} className="border-b border-white/10 last:border-0">
+                  <td className="py-3 text-zinc-100">{role}</td>
+                  <td className="py-3 text-zinc-300">{can}</td>
                 </tr>
               ))}
             </tbody>

@@ -52,15 +52,13 @@ export function StickyDock() {
           </motion.button>
         );
       })}
-      {/* Jump straight to the Beyond the Code life-chapters section from any page. */}
+      {/* Jump to the dedicated Beyond the Code chapters page. */}
       <button
         onClick={() => {
-          document.getElementById('life-chapters')?.scrollIntoView({
-            behavior: 'smooth',
-          });
+          router.push('/chapters');
         }}
         className="mt-1.5 flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-mono transition-colors border border-white/10 text-40 hover:text-92 hover:bg-white/6"
-        title="Life chapters"
+        title="Beyond the Code chapters"
       >
         <BookOpen size={14} className="-mt-0.5" /> Chapters
       </button>

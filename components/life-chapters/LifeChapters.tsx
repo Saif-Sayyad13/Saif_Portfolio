@@ -6,7 +6,6 @@ import { BookOpen, Image, X, ChevronRight } from 'lucide-react';
 import { profile, type LeadershipChapter } from '@/data/profile';
 
 const CHAPTER_IMAGES: Record<string, string> = {
-  'Class Monitor': 'School years — class monitor, grades 1 to 10',
   'Class Representative (CR)': 'GHRCEM — class representative, all four years of B.Tech',
   "President — Fresher's Party": 'Campus events — Fresher\'s Party president and 13+ events',
   'NSS Captain': 'National Service Scheme — rural outreach, blood donation, camp crews',
@@ -69,9 +68,9 @@ export function LifeChapters() {
                 Leadership &amp; Life Chapters
               </h2>
               <p className="mt-3 text-64 text-lg leading-relaxed max-w-[46ch]">
-                Who I am away from the editor — ten years of classroom leadership, four
-                years as college CR, 13+ campus events, NSS service camps, and a national
-                stage at IIT Bombay.
+                Who I am away from the editor — four years as college CR, President of
+                the Fresher's Party and 13+ campus events, NSS service leadership, and a
+                national stage at IIT Bombay.
               </p>
             </div>
             <button

@@ -84,7 +84,7 @@ export function ContactCard() {
       </div>
       <a
         href={resumeUrl}
-        className="mt-4 block rounded border border-white/10 bg-white/6 px-5 py-2.5 text-base font-mono text-92 text-center hover:bg-white/10 transition"
+        className="mt-4 block btn-primary text-center"
       >
         <Download size={16} className="mr-2 -mt-0.5" />
         Download Resume ({config.label})

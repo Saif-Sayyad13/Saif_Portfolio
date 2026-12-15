@@ -135,3 +135,14 @@ textarea:focus-visible,
   outline: none !important;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
 }
+
+/* High-contrast buttons — never dark text on a dark background */
+.btn-primary {
+  @apply bg-[#FAFAFA] text-[#09090B] font-bold border border-transparent rounded px-6 py-3 text-base font-mono transition-colors;
+}
+.btn-primary:hover {
+  @apply bg-white text-[#09090B] shadow;
+}
+.btn-secondary {
+  @apply bg-[#18181B] border border-white/20 text-[#FAFAFA] rounded px-6 py-3 text-base font-mono transition-colors hover:bg-white/10 hover:text-white;
+}

@@ -69,14 +69,14 @@ export function Hero() {
           <div className="mt-10 flex flex-wrap gap-4">
             <a
               href={config.resume}
-              className="rounded border border-white/10 px-6 py-3 text-base font-mono transition-colors hover:bg-white/5 hover:shadow"
+              className="btn-primary"
             >
               <Download size={16} className="mr-2 -mt-0.5" />
               Download Resume
             </a>
             <button
               onClick={scrollToContact}
-              className="rounded border border-white/10 px-6 py-3 text-base font-mono transition-colors hover:bg-white/5 hover:shadow"
+              className="btn-secondary"
             >
               <Mail size={16} className="mr-2 -mt-0.5" />
               Contact
@@ -92,6 +92,12 @@ export function Hero() {
             </a>
             <a href={profile.contact.github} className="mt-2 hover:text-92 transition">
               github.com/Saif-Sayyad13
+            </a>
+            <a
+              href="/chapters"
+              className="mt-2 block hover:text-92 transition"
+            >
+              Beyond the Code chapters
             </a>
           </div>
           <div className="text-[10px] font-mono text-40 uppercase tracking-wider">

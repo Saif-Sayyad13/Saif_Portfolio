@@ -224,12 +224,6 @@ export const profile: Profile = {
   ],
   leadership: [
     {
-      role: 'Class Monitor',
-      org: 'Grades 1 to 10',
-      period: '10 consecutive years',
-      detail: 'Elected class monitor for every year of school — classroom leadership, discipline, and peer representation from day one.',
-    },
-    {
       role: 'Class Representative (CR)',
       org: 'GHRCEM, Pune — B.Tech AI',
       period: '1st Year – Final Year (2022 – 2026)',
