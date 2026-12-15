@@ -9,6 +9,7 @@ import RAGVisualizer from '@/components/rag-visualizer/RAGVisualizer';
 import { BentoGrid } from '@/components/projects/bento-grid';
 import Pulse from '@/components/pulse/Pulse';
 import { type Mode } from '@/data/profile';
+import { ContactCard } from '@/components/contact/ContactCard';
 
 const mode: Mode = 'ai-ml';
 
@@ -38,6 +39,16 @@ export default async function AiMlPage({
       <RAGVisualizer accent={MODES[mode].accent} />
       <BentoGrid mode={mode} openProjectId={project} />
       <Pulse accent={MODES[mode].accent} />
+      <section id="contact" className="relative bg-base border-t border-white/5 py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-40 text-right font-mono text-[10px] uppercase tracking-widest mb-8 lg:mb-12">
+            contact
+          </div>
+          <div className="max-w-md lg:max-w-lg mx-auto">
+            <ContactCard />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

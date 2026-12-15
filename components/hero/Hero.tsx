@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { motion, cubicBezier } from 'framer-motion';
-import { Download } from 'lucide-react';
+import { Download, Mail } from 'lucide-react';
 import { useMode } from '@/lib/mode-context';
 import { profile } from '@/data/profile';
 import Mesh3D from '@/components/mesh3d/Mesh3D';
 import CopyButton from '@/components/ui/copy-button';
 import { ChatPanel } from '@/components/chat/ChatPanel';
-import { ContactCard } from '@/components/contact/ContactCard';
 
 export function Hero() {
   const { config } = useMode();
@@ -19,11 +18,18 @@ export function Hero() {
     setMorphKey((k) => k + 1);
   }, [config.id]);
 
+  const scrollToContact = () => {
+    const el = document.getElementById('contact');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section className="relative z-0 w-full min-h-[72vh] flex items-center justify-center overflow-hidden bg-base">
       <div className="absolute inset-0 w-full h-full -z-10">
         <Mesh3D mode={config.id} accent={config.accent} />
       </div>
+      {/* Dark overlay gradient so the headline stays readable over the mesh. */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-base/60 via-base/30 to-base/20" />
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-24 grid grid-cols-12 gap-x-8 gap-y-12 items-start">
         <div className="col-span-12 lg:col-span-7">
           <div className="flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-[10px] font-mono text-40 uppercase tracking-wider">
@@ -34,9 +40,17 @@ export function Hero() {
             {profile.statusBadge}
           </div>
           <motion.h1
-            key={String(morphKey)}
-            className="mt-5 text-5xl lg:text-8xl font-display font-800 tracking-tight leading-[1.02] text-92"
-            style={{ letterSpacing: '-0.02em' }}
+            key={`headline-${morphKey}`}
+            className="mt-5 font-display tracking-tight leading-[1.02] text-92 max-w-none lg:max-w-[60%]"
+            style={{
+              letterSpacing: '-0.03em',
+              fontSize: 'clamp(2.5rem, 6vw, 5.25rem)',
+              fontWeight: 700,
+              display: '-webkit-box',
+              WebkitBoxOrient: 'vertical',
+              WebkitLineClamp: 3,
+              overflow: 'hidden',
+            }}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: cubicBezier(0.23, 1, 0.32, 1) }}
@@ -44,7 +58,7 @@ export function Hero() {
             {config.headline}
           </motion.h1>
           <motion.p
-            key={String(morphKey)}
+            key={`summary-${morphKey}`}
             className="mt-6 text-64 text-lg lg:text-xl leading-relaxed max-w-[46ch]"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -60,6 +74,13 @@ export function Hero() {
               <Download size={16} className="mr-2 -mt-0.5" />
               Download Resume
             </a>
+            <button
+              onClick={scrollToContact}
+              className="rounded border border-white/10 px-6 py-3 text-base font-mono transition-colors hover:bg-white/5 hover:shadow"
+            >
+              <Mail size={16} className="mr-2 -mt-0.5" />
+              Contact
+            </button>
             <ChatPanel />
             <CopyButton email={profile.contact.email} />
           </div>
@@ -76,7 +97,6 @@ export function Hero() {
           <div className="text-[10px] font-mono text-40 uppercase tracking-wider">
             ● available for hire · b.tech ai '26
           </div>
-          <ContactCard />
         </div>
       </div>
     </section>

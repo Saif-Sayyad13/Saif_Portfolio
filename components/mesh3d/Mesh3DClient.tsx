@@ -6,7 +6,9 @@ import * as THREE from 'three';
 
 type Mode = 'ai-ml' | 'dev' | 'support';
 
-const NODE_COUNT = 1200;
+const NODE_COUNT = 700; // well under the ~1,500 node ceiling
+const NEIGHBORS = 1; // each node links to at most one near neighbour
+const MAX_EDGE_DIST = 1.0; // never draw long diagonals across the view
 
 interface Mesh3DClientProps {
   mode: Mode;
@@ -29,7 +31,7 @@ function MeshScene({ mode, accent, paused }: Mesh3DClientProps) {
     sceneRef.current = scene;
   }, [scene]);
 
-  // Build per-mode target formation and colors (mutated in place so geometry attributes stay valid).
+  // Build per-mode target formation, node colors, and near-neighbour edges.
   useEffect(() => {
     const ac = new THREE.Color(accent);
     const targets = targetsRef.current;
@@ -63,14 +65,80 @@ function MeshScene({ mode, accent, paused }: Mesh3DClientProps) {
       targets[3 * i] = x;
       targets[3 * i + 1] = y;
       targets[3 * i + 2] = z;
-      colors[3 * i] = 0.45 + 0.55 * ac.r;
-      colors[3 * i + 1] = 0.45 + 0.55 * ac.g;
-      colors[3 * i + 2] = 0.45 + 0.55 * ac.b;
+      // nodes tinted with the mode accent, kept faint
+      colors[3 * i] = ac.r;
+      colors[3 * i + 1] = ac.g;
+      colors[3 * i + 2] = ac.b;
     }
     // snap positions to the new formation; useFrame then lerps
     positionsRef.current.set(targets);
     colorsRef.current.set(colors);
+
+    // Edges only between near neighbours, built per formation so they never
+    // cross-cut the view (which produced the opaque shard effect).
+    const edges = new Int32Array(NODE_COUNT * NEIGHBORS * 2);
+    let e = 0;
+    if (mode === 'support') {
+      // Constellation: connect consecutive nodes along the spiral index order
+      // → smooth curves, no cross-turn connections.
+      for (let i = 0; i < NODE_COUNT - 1; i++) {
+        const j = i + 1;
+        const dx = targets[3 * i] - targets[3 * j];
+        const dy = targets[3 * i + 1] - targets[3 * j + 1];
+        const dz = targets[3 * i + 2] - targets[3 * j + 2];
+        if (dx * dx + dy * dy + dz * dz > MAX_EDGE_DIST * MAX_EDGE_DIST) continue;
+        edges[e * 2] = i;
+        edges[e * 2 + 1] = j;
+        e++;
+      }
+    } else if (mode === 'dev') {
+      // Clusters: connect each node to near neighbours within the same cluster.
+      for (let i = 0; i < NODE_COUNT; i++) {
+        const ci = i % 4;
+        const ix = targets[3 * i];
+        const iy = targets[3 * i + 1];
+        const iz = targets[3 * i + 2];
+        let added = 0;
+        for (let j = i + 1; j < NODE_COUNT && added < NEIGHBORS; j++) {
+          if (j % 4 !== ci) continue;
+          const dx = ix - targets[3 * j];
+          const dy = iy - targets[3 * j + 1];
+          const dz = iz - targets[3 * j + 2];
+          if (dx * dx + dy * dy + dz * dz > MAX_EDGE_DIST * MAX_EDGE_DIST) continue;
+          edges[e * 2] = i;
+          edges[e * 2 + 1] = j;
+          e++;
+          added++;
+        }
+      }
+    } else {
+      // ai-ml columns: connect vertically adjacent nodes within the same column
+      // (column = i % 5) → clean neural-net rails.
+      for (let i = 0; i < NODE_COUNT; i++) {
+        const ci = i % 5;
+        const ix = targets[3 * i];
+        const iy = targets[3 * i + 1];
+        const iz = targets[3 * i + 2];
+        let added = 0;
+        for (let j = i + 1; j < NODE_COUNT && added < NEIGHBORS; j++) {
+          if (j % 5 !== ci) continue;
+          const dx = ix - targets[3 * j];
+          const dy = iy - targets[3 * j + 1];
+          const dz = iz - targets[3 * j + 2];
+          if (dx * dx + dy * dy + dz * dz > MAX_EDGE_DIST * MAX_EDGE_DIST) continue;
+          edges[e * 2] = i;
+          edges[e * 2 + 1] = j;
+          e++;
+          added++;
+        }
+      }
+    }
+    edgesRef.current = edges;
+    edgeCountRef.current = e;
   }, [mode, accent]);
+
+  const edgesRef = useRef<Int32Array>(null);
+  const edgeCountRef = useRef(0);
 
   const pointsGeo = useMemo(() => {
     const g = new THREE.BufferGeometry();
@@ -82,10 +150,18 @@ function MeshScene({ mode, accent, paused }: Mesh3DClientProps) {
 
   const linesGeo = useMemo(() => {
     const g = new THREE.BufferGeometry();
-    const pos = new Float32Array((NODE_COUNT - 1) * 2 * 3);
+    // Max capacity: every node links to NEIGHBORS others (2 vertices per edge).
+    const pos = new Float32Array(NODE_COUNT * NEIGHBORS * 2 * 3);
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setDrawRange(0, 0);
     return g;
   }, []);
+
+  useEffect(() => {
+    linesGeo.setDrawRange(0, edgeCountRef.current * 2);
+    const attr = linesGeo.attributes.position;
+    if (attr) attr.needsUpdate = true;
+  }, [mode, accent]);
 
   useEffect(() => {
     const colorAttr = pointsRef.current?.geometry.attributes.color;
@@ -132,30 +208,47 @@ function MeshScene({ mode, accent, paused }: Mesh3DClientProps) {
     if (pAttr) pAttr.needsUpdate = true;
 
     const lineAttr = linesRef.current?.geometry.attributes.position;
-    if (lineAttr) {
+    const edges = edgesRef.current;
+    const edgeCount = edgeCountRef.current;
+    if (lineAttr && edges) {
       let e = 0;
-      for (let i = 0; i < NODE_COUNT - 1; i++) {
-        lineAttr.setXYZ(e, pos[3 * i], pos[3 * i + 1], pos[3 * i + 2]);
+      for (let i = 0; i < edgeCount; i++) {
+        const a = edges[i * 2];
+        const b = edges[i * 2 + 1];
+        lineAttr.setXYZ(e, pos[3 * a], pos[3 * a + 1], pos[3 * a + 2]);
         e++;
-        lineAttr.setXYZ(e, pos[3 * i + 3], pos[3 * i + 4], pos[3 * i + 5]);
+        lineAttr.setXYZ(e, pos[3 * b], pos[3 * b + 1], pos[3 * b + 2]);
         e++;
       }
       lineAttr.needsUpdate = true;
     }
 
+    // Slow, subtle rotation so the mesh stays decorative behind the content.
     if (sceneRef.current) {
-      sceneRef.current.rotation.y += 0.0006;
-      sceneRef.current.rotation.x += 0.0003;
+      sceneRef.current.rotation.y += 0.0002;
+      sceneRef.current.rotation.x += 0.0001;
     }
   });
 
   return (
     <>
       <mesh ref={pointsRef} geometry={pointsGeo}>
-        <pointsMaterial size={0.055} vertexColors transparent opacity={0.9} sizeAttenuation />
+        <pointsMaterial
+          size={0.018}
+          vertexColors
+          transparent
+          opacity={0.3}
+          sizeAttenuation
+          depthWrite={false}
+        />
       </mesh>
       <lineSegments ref={linesRef} geometry={linesGeo}>
-        <lineBasicMaterial vertexColors transparent opacity={0.2} />
+        <lineBasicMaterial
+          color={new THREE.Color(accent)}
+          transparent
+          opacity={0.12}
+          depthWrite={false}
+        />
       </lineSegments>
     </>
   );
@@ -163,9 +256,9 @@ function MeshScene({ mode, accent, paused }: Mesh3DClientProps) {
 
 export default function Mesh3DClient({ mode, accent, paused }: Mesh3DClientProps) {
   return (
-    <Canvas camera={{ position: [0, 0, 5.6], fov: 45 }} dpr={[1, 1.5]}>
-      <ambientLight intensity={0.5} />
-      <pointLight position={[4, 4, 5]} intensity={0.5} />
+    <Canvas camera={{ position: [0, 0, 9], fov: 35 }} dpr={[1, 1.5]}>
+      <ambientLight intensity={0.4} />
+      <pointLight position={[6, 6, 8]} intensity={0.4} />
       <MeshScene mode={mode} accent={accent} paused={paused} />
     </Canvas>
   );
