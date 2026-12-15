@@ -1,24 +1,4 @@
-'use server';
-
-import { generateText, type LanguageModelV1 } from 'ai';
-import { groq } from '@ai-sdk/groq';
-import { google } from '@ai-sdk/google';
 import { type Mode, profile } from '@/data/profile';
-
-export type ChatSource = 'groq' | 'gemini' | 'offline';
-
-export interface ChatEngineInput {
-  message: string;
-  mode: Mode;
-  ip: string;
-}
-
-export interface ChatEngineResult {
-  reply: string;
-  ok: boolean;
-  source: ChatSource;
-  rateLimited?: boolean;
-}
 
 // ---------------------------------------------------------------------------
 // Rate limiting: sliding window, 20 requests per minute per IP.
@@ -29,7 +9,7 @@ const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 
 const hits = new Map<string, number[]>();
 
-function registerHit(ip: string): boolean {
+export function registerHit(ip: string): boolean {
   const now = Date.now();
   const windowStart = now - RATE_LIMIT_WINDOW_MS;
   const list = (hits.get(ip) ?? []).filter((t) => t > windowStart);
@@ -55,7 +35,7 @@ const MODE_GUIDANCE: Record<Mode, string> = {
     'The visitor is in Support & Solutions mode. Keep it in plain English, avoid jargon, and explain backend/ML concepts so a non-technical stakeholder can understand.',
 };
 
-function systemPrompt(mode: Mode): string {
+export function systemPrompt(mode: Mode): string {
   const bio = profile.bio[mode];
   return [
     `You are Saif-AI, the portfolio assistant for Saif Sayyad — AI/ML engineer, full-stack developer, IEEE-published researcher (B.Tech AI '26).`,
@@ -69,38 +49,25 @@ function systemPrompt(mode: Mode): string {
 }
 
 // ---------------------------------------------------------------------------
-// Providers.
+// Gemini API key resolution.
+// Reads GEMINI_API_KEY (preferred), falling back to GOOGLE_GENERATIVE_AI_API_KEY.
 // ---------------------------------------------------------------------------
 
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
-const GEMINI_MODEL = 'gemini-2.0-flash';
-
-async function groqReply(message: string, mode: Mode): Promise<string> {
-  if (!process.env.GROQ_API_KEY) throw new Error('no groq key');
-  const result = await generateText({
-    model: groq(GROQ_MODEL) as unknown as LanguageModelV1,
-    system: systemPrompt(mode),
-    prompt: message,
-    temperature: 0.4,
-    maxTokens: 500,
-  });
-  return result.text;
+export function resolveGeminiApiKey(): string | undefined {
+  return process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY;
 }
 
-async function geminiReply(message: string, mode: Mode): Promise<string> {
-  if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) throw new Error('no google key');
-  const result = await generateText({
-    model: google(GEMINI_MODEL) as unknown as LanguageModelV1,
-    system: systemPrompt(mode),
-    prompt: message,
-    temperature: 0.4,
-    maxTokens: 500,
-  });
-  return result.text;
+export function useGeminiApiKey(): void {
+  // Bridge GEMINI_API_KEY into the env var the @ai-sdk/google client reads.
+  if (process.env.GEMINI_API_KEY && !process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY = process.env.GEMINI_API_KEY;
+  }
 }
 
 // ---------------------------------------------------------------------------
-// Offline fallback: keyword-matched, mode-aware canned answers.
+// Offline fallback: deterministic, mode-aware answers powered directly by
+// data/profile.ts. Used when GEMINI_API_KEY is missing or rate-limited, so the
+// chatbot always answers and never shows an error screen.
 // ---------------------------------------------------------------------------
 
 const PROJECTS_BY_ID: Record<string, { name: string; line: string }> = {
@@ -118,7 +85,7 @@ const PROJECTS_BY_ID: Record<string, { name: string; line: string }> = {
   },
 };
 
-function offlineReply(message: string, mode: Mode): string {
+export function offlineReply(message: string, mode: Mode): string {
   const m = message.toLowerCase();
 
   // Project mentions.
@@ -150,45 +117,4 @@ function offlineReply(message: string, mode: Mode): string {
     support: "I'm in Support mode. Ask me in plain English about Despion AI, HealthBridge AI, or how to reach Saif.",
   };
   return modeFallback[mode];
-}
-
-// ---------------------------------------------------------------------------
-// Engine entry point.
-// ---------------------------------------------------------------------------
-
-export async function chatEngine(input: ChatEngineInput): Promise<ChatEngineResult> {
-  const { message, mode, ip } = input;
-
-  if (!registerHit(ip)) {
-    return {
-      reply:
-        'You\'re sending messages a bit faster than usual — please pause a moment, then try again.',
-      ok: true,
-      source: 'offline',
-      rateLimited: true,
-    };
-  }
-
-  // 1) Groq primary.
-  try {
-    const reply = await groqReply(message, mode);
-    if (reply && reply.trim().length > 0) {
-      return { reply, ok: true, source: 'groq' };
-    }
-  } catch {
-    // fall through to Gemini
-  }
-
-  // 2) Gemini fallback.
-  try {
-    const reply = await geminiReply(message, mode);
-    if (reply && reply.trim().length > 0) {
-      return { reply, ok: true, source: 'gemini' };
-    }
-  } catch {
-    // fall through to offline
-  }
-
-  // 3) Offline fallback.
-  return { reply: offlineReply(message, mode), ok: true, source: 'offline' };
 }

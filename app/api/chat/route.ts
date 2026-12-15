@@ -1,9 +1,13 @@
 import { NextResponse } from 'next/server';
-import { chatEngine } from '@/lib/chat';
+import { streamText, type LanguageModelV1 } from 'ai';
+import { google } from '@ai-sdk/google';
 import { type Mode } from '@/data/profile';
+import { registerHit, offlineReply, systemPrompt, useGeminiApiKey } from '@/lib/chat';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+const GEMINI_MODEL = 'gemini-2.5-flash';
 
 function clientIp(req: Request): string {
   const forwarded = req.headers.get('x-forwarded-for');
@@ -39,16 +43,41 @@ export async function POST(req: Request) {
     );
   }
 
-  const result = await chatEngine({ message, mode, ip });
+  // Rate limit: never crash, always return an offline reply.
+  if (!registerHit(ip)) {
+    return NextResponse.json(
+      {
+        reply:
+          "You're sending messages a bit faster than usual — please pause a moment, then try again.",
+        ok: true,
+        source: 'offline',
+        rateLimited: true,
+      },
+      { status: 200 },
+    );
+  }
 
-  const status = result.rateLimited ? 429 : 200;
+  // 1) Gemini (gemini-2.5-flash) streamed response.
+  const apiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  if (apiKey) {
+    try {
+      useGeminiApiKey();
+      const result = await streamText({
+        model: google(GEMINI_MODEL) as unknown as LanguageModelV1,
+        system: systemPrompt(mode),
+        prompt: message,
+        temperature: 0.4,
+        maxTokens: 500,
+      });
+      return result.toTextStreamResponse();
+    } catch {
+      // fall through to offline — never show an error screen
+    }
+  }
+
+  // 2) Offline fallback (always available, always answers).
   return NextResponse.json(
-    {
-      reply: result.reply,
-      ok: result.ok,
-      source: result.source,
-      rateLimited: !!result.rateLimited,
-    },
-    { status },
+    { reply: offlineReply(message, mode), ok: true, source: 'offline' },
+    { status: 200 },
   );
 }

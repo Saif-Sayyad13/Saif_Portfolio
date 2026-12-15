@@ -1,23 +1,37 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ArrowUp, MessageCircle, RefreshCw, Trash2, X } from 'lucide-react';
+import { useChatUI } from './ChatUIContext';
 import { useMode } from '@/lib/mode-context';
-import { Send, MessageCircle, X, Bot, Copy, RefreshCw } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { type Mode } from '@/lib/mode-config';
 
 interface Message {
   id: string;
   role: 'user' | 'assistant';
   content: string;
   error?: boolean;
+  streaming?: boolean;
 }
 
-const STARTER_PROMPTS = [
-  'Ask about my system architecture experience',
-  'Summarize my top projects',
-  'What is Despion AI and how does it work?',
-  'How can I hire Saif?',
-];
+const STARTER_PROMPTS: Record<Mode, string[]> = {
+  'ai-ml': [
+    'Walk me through Despion AI\'s RAG architecture',
+    'Tell me about your IEEE-published skin-tone CNN paper',
+    'What was the UTKFace accuracy?',
+  ],
+  dev: [
+    'What is your full-stack tech stack?',
+    'How is Despion AI deployed on Oracle Cloud and Vercel?',
+    'Describe your FastAPI + pgvector setup',
+  ],
+  support: [
+    'How can I hire Saif?',
+    'What do you do, in plain English?',
+    'How do I reach Saif by email?',
+  ],
+};
 
 /* ---------------------------------------------------------------- */
 /*  Minimal markdown renderer — code blocks, inline code, bold,     */
@@ -57,7 +71,21 @@ function renderMarkdown(content: string): React.ReactNode {
                   className="rounded px-2 py-0.5 hover:bg-white/5 transition"
                   title="Copy code"
                 >
-                  <Copy size={12} strokeWidth={2} />
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4" />
+                    <path d="M4 5a2 2 0 0 1 2-2h11" />
+                  </svg>
                 </button>
               </div>
               <pre className="p-3 overflow-x-auto text-[11px] font-mono text-64"><code>{seg.body}</code></pre>
@@ -69,18 +97,18 @@ function renderMarkdown(content: string): React.ReactNode {
         const inline = (body: string): React.ReactNode => {
           const parts = body.split(/(`[^`]+`|\*\*[^*]+\*\*)/);
           return (
-            <span className="text-80 leading-relaxed">
+            <span className="text-zinc-300 leading-relaxed">
               {parts.map((part, j) => {
                 if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
                   return (
-                    <code key={j} className="mx-0.5 rounded bg-white/5 px-1 py-0.5 text-[11px] font-mono text-92">
+                    <code key={j} className="mx-0.5 rounded bg-white/5 px-1 py-0.5 text-[11px] font-mono text-zinc-200">
                       {part.slice(1, -1)}
                     </code>
                   );
                 }
                 if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
                   return (
-                    <strong key={j} className="text-92 font-600">
+                    <strong key={j} className="text-zinc-200 font-600">
                       {part.slice(2, -2)}
                     </strong>
                   );
@@ -107,47 +135,41 @@ function renderMarkdown(content: string): React.ReactNode {
 
 export function ChatPanel() {
   const { mode, config } = useMode();
-  const [open, setOpen] = useState(false);
+  const { isOpen, setIsOpen } = useChatUI();
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [sending, setSending] = useState(false);
-  const [source, setSource] = useState<string | null>(null);
-  const [rateLimited, setRateLimited] = useState(false);
   const [lastError, setLastError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const scrollAnchor = useRef<HTMLDivElement>(null);
 
-  const chips = STARTER_PROMPTS;
+  const chips = STARTER_PROMPTS[mode];
 
   // Global keyboard shortcuts: Cmd/Ctrl+K to toggle, Esc to close.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
-        setOpen((prev) => !prev);
+        setIsOpen(!isOpen);
       }
-      if (open && e.key === 'Escape') {
-        setOpen(false);
+      if (isOpen && e.key === 'Escape') {
+        setIsOpen(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+  }, [isOpen]);
 
   // Auto-scroll to the newest message.
   useEffect(() => {
-    scrollRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [messages, sending, open]);
-
-  const toggle = () => {
-    const next = !open;
-    setOpen(next);
-    if (next) {
-      inputRef.current?.focus();
-    } else {
-      setLastError(null);
+    if (isOpen) {
+      scrollAnchor.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
+  }, [messages, isOpen]);
+
+  const clearChat = () => {
+    setMessages([]);
+    setLastError(null);
   };
 
   const addSystemMessage = (content: string) => {
@@ -164,7 +186,6 @@ export function ChatPanel() {
       setMessages((prev) => [...prev, userMessage]);
       setInput('');
       setSending(true);
-      setRateLimited(false);
       setLastError(null);
       inputRef.current?.focus();
 
@@ -175,29 +196,51 @@ export function ChatPanel() {
           body: JSON.stringify({ message: value, mode }),
         });
 
-        let data: { reply?: string; source?: string; rateLimited?: boolean; error?: string };
-        try {
-          data = await res.json();
-        } catch {
-          data = {};
-        }
+        if (!res.ok) throw new Error(`server responded ${res.status}`);
 
-        if (!res.ok || !data.reply) {
-          const errMsg = data.error || 'Could not reach a response just now.';
-          setLastError(errMsg);
-          addSystemMessage(errMsg);
-          return;
-        }
+        const ct = res.headers.get('content-type') ?? '';
 
-        const reply = data.reply;
-        setSource(data.source ?? null);
-        setRateLimited(!!data.rateLimited);
-        setMessages((prev) => [
-          ...prev,
-          { role: 'assistant', content: reply, id: crypto.randomUUID() },
-        ]);
+        if (ct.startsWith('text/')) {
+          // Streamed Gemini response (text/plain).
+          const reader = res.body?.getReader();
+          if (!reader) throw new Error('no stream');
+          const decoder = new TextDecoder();
+          let acc = '';
+          const id = crypto.randomUUID();
+          setMessages((prev) => [...prev, { role: 'assistant', content: '', id, streaming: true }]);
+          try {
+            while (true) {
+              const { done, value: chunk } = await reader.read();
+              if (done) break;
+              acc += decoder.decode(chunk, { stream: true });
+              setMessages((prev) =>
+                prev.map((m) => (m.id === id ? { ...m, content: acc } : m)),
+              );
+            }
+            setMessages((prev) =>
+              prev.map((m) => (m.id === id ? { ...m, streaming: false } : m)),
+            );
+          } finally {
+            reader.releaseLock();
+          }
+        } else {
+          let reply: string | undefined;
+          let error: string | undefined;
+          try {
+            const json = await res.json();
+            reply = json.reply;
+            error = json.error;
+          } catch {
+            // ignore malformed JSON
+          }
+          if (!reply) throw new Error(error || 'empty reply');
+          setMessages((prev) => [
+            ...prev,
+            { role: 'assistant', content: reply, id: crypto.randomUUID() },
+          ]);
+        }
       } catch {
-        const errMsg = 'Connection trouble. Check your network, or email Saif directly.';
+        const errMsg = "I'm having trouble connecting right now. You can reach me by email or LinkedIn instead.";
         setLastError(errMsg);
         addSystemMessage(errMsg);
       } finally {
@@ -218,12 +261,25 @@ export function ChatPanel() {
     handleSend(text);
   };
 
-  if (!open) {
+  const typingDots = (
+    <span className="flex items-end gap-1.5">
+      {[1, 2, 3].map((d) => (
+        <div
+          key={`dot-${d}`}
+          className="w-1 h-1.5 rounded-full bg-zinc-400 animate-pulse"
+          style={{ animationDelay: `${d * 0.15}s` }}
+        />
+      ))}
+    </span>
+  );
+
+  // Closed state: small dark toggle button rendered in place (Hero action row).
+  if (!isOpen) {
     return (
       <button
-        onClick={toggle}
-        className="rounded border border-white/10 bg-white/6 px-5 py-2.5 text-base font-mono text-92 hover:bg-white/8 transition flex items-center gap-2"
-        aria-label={open ? 'Close chat' : 'Open Saif-AI chat'}
+        onClick={() => setIsOpen(true)}
+        className="rounded border border-white/10 bg-[#121215] px-5 py-2.5 text-base font-mono text-zinc-100 hover:bg-white/10 transition flex items-center gap-2"
+        aria-label="Open Saif-AI chat"
         title="Talk to Saif-AI (⌘K)"
       >
         <MessageCircle size={16} className="-mt-0.5" />
@@ -232,136 +288,140 @@ export function ChatPanel() {
     );
   }
 
-  return (
+  // Open state: right-side slide-over drawer portaled to document.body at z-[9999].
+  const drawer = (
     <>
-      {/* Backdrop dim — solid, high contrast, blocks background bleed. */}
+      {/* Opaque backdrop over the rest of the page — zero background bleed. */}
       <div
-        className="fixed inset-0 z-45 bg-black/60 backdrop-blur-md"
-        onClick={toggle}
+        className="fixed inset-0 z-[9998] bg-black/70 backdrop-blur-sm"
+        onClick={() => setIsOpen(false)}
         aria-hidden="true"
       />
       <div
-        ref={panelRef}
-        className="fixed right-0 top-0 bottom-0 z-50 w-full md:w-[460px] bg-obsidian border-l border-white/10 shadow-2xl flex flex-col"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Saif-AI chat"
+        className="fixed top-0 right-0 z-[9999] h-[dvh] w-full sm:w-[440px] bg-[#09090B] border-l border-white/10 shadow-2xl flex flex-col"
       >
-        <div className="flex items-center justify-between gap-2 rounded-t-xl bg-white/4 px-5 py-3.5 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <Bot size={15} className="-mt-0.5" />
-            <span className="font-mono text-[11px] font-600 text-92">saif-ai</span>
+        <header className="flex items-center justify-between gap-2 px-5 py-4 border-b border-white/10 bg-[#09090B]/80 backdrop-blur-md">
+          <div className="flex items-center gap-2.5">
+            <div className="h-2 w-2 rounded-full bg-[#3DDC97] animate-pulse" aria-hidden="true" />
+            <div className="flex flex-col">
+              <span className="font-mono text-[11px] font-600 text-zinc-100">saif-ai</span>
+              <span className="text-[10px] font-mono text-40">online</span>
+            </div>
           </div>
           <div className="flex items-center gap-2">
-            {source && (
-              <span className="rounded border border-white/10 px-2 py-0.5 text-[9px] font-mono text-40">
-                {source === 'groq' ? 'Groq' : source === 'gemini' ? 'Gemini' : 'Offline'}
-              </span>
-            )}
-            {rateLimited && (
-              <span className="rounded border border-white/10 bg-[#3a1f0f]/40 px-2 py-0.5 text-[9px] font-mono text-[#ffb454]">
-                rate limited
-              </span>
-            )}
+            <span className="rounded border border-white/10 bg-[#0A0A0B] px-2.5 py-0.5 text-[10px] font-mono text-zinc-400">
+              {config.label}
+            </span>
             <button
-              onClick={toggle}
-              className="rounded p-1.5 text-64 hover:text-92 hover:bg-white/10 transition"
+              onClick={clearChat}
+              className="rounded p-1.5 text-40 hover:text-zinc-100 hover:bg-white/5 transition"
+              aria-label="Clear chat"
+            >
+              <Trash2 size={16} strokeWidth={2} />
+            </button>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="rounded p-1.5 text-40 hover:text-zinc-100 hover:bg-white/5 transition"
               aria-label="Close chat"
             >
               <X size={16} strokeWidth={2.5} />
             </button>
           </div>
-        </div>
+        </header>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-base" ref={scrollRef}>
+        <div ref={scrollAnchor} className="flex-1 overflow-y-auto p-6 md:p-8 space-y-4 bg-[#09090B]">
           {messages.length === 0 && (
-            <div className="text-center py-10">
-              <div className="mx-auto mb-3 rounded bg-white/5 px-4 py-2 text-[11px] font-mono text-40">
-                Mode: {config.label}
+            <div className="text-center py-12">
+              <div className="mx-auto mb-4 rounded border border-white/10 bg-[#0A0A0B] px-4 py-2 text-[10px] font-mono text-40 uppercase tracking-wider">
+                {config.label} mode
               </div>
-              <p className="text-64 text-sm font-mono leading-relaxed max-w-[24ch] mx-auto">
+              <p className="text-40 text-sm font-mono leading-relaxed max-w-[32ch] mx-auto">
                 Ask me about Saif&apos;s projects, experience, or skills — grounded in his verified
-                data for the <span className="text-92 font-600">{config.label}</span> mode.
+                data for <span className="text-zinc-200 font-600">{config.label}</span> mode.
               </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                {chips.map((chip) => (
+                  <button
+                    key={chip}
+                    onClick={() => sendChip(chip)}
+                    className="rounded border border-white/15 bg-[#0A0A0B] px-3.5 py-1.5 text-[11px] font-mono text-zinc-300 hover:bg-white/10 hover:text-zinc-100 transition"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
           {messages.map((msg) => (
             <div
               key={msg.id}
-              className={`max-w-[85%] ${
-                msg.role === 'user' ? 'ml-auto text-right' : 'mr-auto text-left'
-              }`}
+              className={`max-w-[85%] ${msg.role === 'user' ? 'ml-auto text-right' : 'mr-auto text-left'}`}
             >
               <div
-                className={`inline-block rounded px-3 py-2 text-sm leading-relaxed ${
+                className={`inline-block rounded-lg px-4 py-3 text-sm leading-relaxed border ${
                   msg.role === 'user'
-                    ? 'bg-white/6 text-92 border border-white/10'
+                    ? 'bg-[#141416] border-white/15 text-zinc-100'
                     : msg.error
-                    ? 'bg-[#3a1f0f]/40 border border-[#ffb454]/20 text-[#ffb454]'
-                    : 'bg-white/4 text-92 border border-white/10'
+                      ? 'bg-[#3a1f0f]/40 border-[#ffb454]/20 text-[#ffb454]'
+                      : 'bg-[#121215] border-white/10 text-zinc-100'
                 }`}
               >
-                {renderMarkdown(msg.content)}
+                {msg.streaming ? (
+                  <div className="flex items-end gap-1.5">
+                    <span className="text-zinc-300">{msg.content}</span>
+                    {typingDots}
+                  </div>
+                ) : (
+                  renderMarkdown(msg.content)
+                )}
               </div>
               {msg.error && lastError && (
                 <button
                   onClick={retryLast}
-                  className="mt-1.5 rounded border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-mono text-40 hover:bg-white/8 transition"
+                  className="mt-1.5 rounded border border-white/10 bg-[#121215] px-2.5 py-1 text-[10px] font-mono text-zinc-400 hover:bg-white/10 hover:text-zinc-100 transition"
                 >
                   <RefreshCw size={12} className="mr-1 -mt-0.5" /> Retry
                 </button>
               )}
             </div>
           ))}
-          {sending && (
-            <div className="flex gap-1.5 justify-center">
-              {[1, 2, 3].map((d) => (
-                <div
-                  key={`pulse-${d}`}
-                  className="w-1 h-1.5 rounded-full bg-64 animate-pulse"
-                  style={{ animationDelay: `${d * 0.15}s` }}
-                />
-              ))}
-            </div>
+          {sending && !messages.some((m) => m.streaming) && (
+            <div className="flex justify-center mb-2">{typingDots}</div>
           )}
         </div>
 
-        <div className="rounded-b-xl bg-white/4 border-t border-white/10 p-3.5">
-          <div className="flex gap-2">
-            <input
+        <div className="border-t border-white/10 p-4">
+          <div className="border border-white/15 rounded-xl p-1 flex items-center gap-2 bg-[#121215]">
+            <textarea
               ref={inputRef}
-              type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSend();
+                }
+              }}
               disabled={sending}
               placeholder="Ask a question…"
-              className="flex-1 rounded border border-white/10 bg-[#08080a]/60 px-3 py-2 text-sm text-92 placeholder-40 focus:outline-none focus:ring-1 focus:ring-white/30 disabled:opacity-60"
+              className="flex-1 bg-transparent border-none resize-none outline-none text-zinc-100 placeholder:text-zinc-500 text-sm font-mono min-h-[20px] max-h-[64px] overflow-hidden"
             />
-            <Button
+            <button
               disabled={sending || !input.trim()}
               onClick={() => handleSend()}
-              className="px-4"
+              className="bg-white text-[#09090B] rounded-lg p-1.5 flex items-center justify-center hover:bg-white/90 transition disabled:opacity-40 disabled:pointer-events-none"
+              aria-label="Send message"
             >
-              <Send size={16} className="-mt-0.5" />
-            </Button>
+              <ArrowUp size={16} strokeWidth={2.5} />
+            </button>
           </div>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {chips.map((chip) => (
-              <button
-                key={chip}
-                onClick={() => sendChip(chip)}
-                className="rounded border border-white/10 bg-white/3 px-2.5 py-1 text-[10px] font-mono text-40 hover:bg-white/6 hover:text-92 transition"
-              >
-                {chip}
-              </button>
-            ))}
-          </div>
+          <p className="mt-3 text-[10px] font-mono text-40 text-right pr-2">
+            Answers grounded in Saif&apos;s verified data. Email for anything else.
+          </p>
         </div>
-        <p className="mt-2 text-[10px] font-mono text-40 text-right pr-4 pb-2">
-          Answers grounded in Saif&apos;s verified data. Email for anything else.
-        </p>
       </div>
     </>
   );
+
+  return typeof document !== 'undefined' ? createPortal(drawer, document.body) : null;
 }

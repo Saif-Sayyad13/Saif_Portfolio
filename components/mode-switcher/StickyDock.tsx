@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { MODES } from '@/lib/mode-config';
 import { motion } from 'framer-motion';
 import { Monitor, Layers, Headphones } from 'lucide-react';
+import { useChatUI } from '@/components/chat/ChatUIContext';
 
 const ICONS: Record<string, React.ReactNode> = {
   'ai-ml': <Monitor size={14} className="-mt-0.5" />,
@@ -16,6 +17,10 @@ const ICONS: Record<string, React.ReactNode> = {
 export function StickyDock() {
   const { mode, setMode } = useMode();
   const router = useRouter();
+  const { isOpen } = useChatUI();
+
+  // Hide the floating dock while the chat drawer is open so nothing overlaps it.
+  if (isOpen) return null;
 
   return (
     <nav

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { ModeProvider } from '@/lib/mode-context';
+import { ChatUIProvider } from '@/components/chat/ChatUIContext';
 import Boot from '@/components/boot/Boot';
 import { SITE_URL } from '@/lib/site';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
@@ -42,13 +43,15 @@ export default function RootLayout({
           Skip to content
         </a>
         <ModeProvider>
-          <Boot>
-            <main id="main-content" tabIndex={-1}>
-              {children}
-            </main>
-            <CommandPalette />
-            <HiddenTerminal />
-          </Boot>
+          <ChatUIProvider>
+            <Boot>
+              <main id="main-content" tabIndex={-1}>
+                {children}
+              </main>
+              <CommandPalette />
+              <HiddenTerminal />
+            </Boot>
+          </ChatUIProvider>
         </ModeProvider>
       </body>
     </html>
