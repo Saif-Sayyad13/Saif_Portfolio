@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { MODES } from '@/lib/mode-config';
 import { SITE_URL } from '@/lib/site';
+import { Hero } from '@/components/hero/Hero';
+import { ModeSwitcher } from '@/components/mode-switcher/ModeSwitcher';
+import { StickyDock } from '@/components/mode-switcher/StickyDock';
 
 const mode = MODES.dev;
 
@@ -16,5 +19,11 @@ export const metadata: Metadata = {
 };
 
 export default function DevPage() {
-  return <main>{mode.label}</main>;
+  return (
+    <>
+      <Hero />
+      <ModeSwitcher />
+      <StickyDock />
+    </>
+  );
 }

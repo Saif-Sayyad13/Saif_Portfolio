@@ -1,4 +1,5 @@
 export type ModeId = 'ai-ml' | 'dev' | 'support';
+export type Mode = ModeId;
 
 export interface ModeConfig {
   id: ModeId;

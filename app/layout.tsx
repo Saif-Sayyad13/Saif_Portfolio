@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import { ModeProvider } from '@/lib/mode-context';
+import Boot from '@/components/boot/Boot';
+import { SITE_URL } from '@/lib/site';
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
@@ -26,8 +29,6 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-import { SITE_URL } from '@/lib/site';
-
 export default function RootLayout({
   children,
 }: {
@@ -35,7 +36,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${spaceGrotesk.className} ${inter.className} ${jetbrainsMono.className}`}>
-      <body className="bg-base text-92 antialiased">{children}</body>
+      <body className="bg-base text-92 antialiased">
+        <ModeProvider>
+          <Boot />
+          {children}
+        </ModeProvider>
+      </body>
     </html>
   );
 }
