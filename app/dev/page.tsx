@@ -4,26 +4,38 @@ import { SITE_URL } from '@/lib/site';
 import { Hero } from '@/components/hero/Hero';
 import { ModeSwitcher } from '@/components/mode-switcher/ModeSwitcher';
 import { StickyDock } from '@/components/mode-switcher/StickyDock';
+import { ProofStrip } from '@/components/proof-strip/ProofStrip';
+import TopologyMap from '@/components/topology-map/TopologyMap';
+import { BentoGrid } from '@/components/projects/bento-grid';
+import { type Mode } from '@/data/profile';
 
-const mode = MODES.dev;
+const mode: Mode = 'dev';
 
 export const metadata: Metadata = {
-  title: mode.label,
-  description: mode.summary,
+  title: MODES[mode].label,
+  description: MODES[mode].summary,
   openGraph: {
     url: `${SITE_URL}/dev`,
-    title: `${mode.label} · Saif Sayyad`,
-    description: mode.summary,
+    title: `${MODES[mode].label} · Saif Sayyad`,
+    description: MODES[mode].summary,
     images: [{ url: `${SITE_URL}/api/og?mode=dev` }],
   },
 };
 
-export default function DevPage() {
+export default async function DevPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ project?: string }>;
+}) {
+  const { project } = await searchParams;
   return (
     <>
       <Hero />
       <ModeSwitcher />
       <StickyDock />
+      <ProofStrip />
+      <TopologyMap accent={MODES[mode].accent} />
+      <BentoGrid mode={mode} openProjectId={project} />
     </>
   );
 }

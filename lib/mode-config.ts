@@ -53,3 +53,7 @@ export function modeForPath(pathname: string): ModeId {
   if (pathname === '/support') return 'support';
   return 'ai-ml';
 }
+
+export function modeConfigForAccent(mode: ModeId): string {
+  return MODES[mode].accent;
+}

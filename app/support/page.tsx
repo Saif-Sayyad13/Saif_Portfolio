@@ -4,26 +4,38 @@ import { SITE_URL } from '@/lib/site';
 import { Hero } from '@/components/hero/Hero';
 import { ModeSwitcher } from '@/components/mode-switcher/ModeSwitcher';
 import { StickyDock } from '@/components/mode-switcher/StickyDock';
+import { ProofStrip } from '@/components/proof-strip/ProofStrip';
+import SupportFlow from '@/components/support-flow/SupportFlow';
+import { BentoGrid } from '@/components/projects/bento-grid';
+import { type Mode } from '@/data/profile';
 
-const mode = MODES.support;
+const mode: Mode = 'support';
 
 export const metadata: Metadata = {
-  title: mode.label,
-  description: mode.summary,
+  title: MODES[mode].label,
+  description: MODES[mode].summary,
   openGraph: {
     url: `${SITE_URL}/support`,
-    title: `${mode.label} · Saif Sayyad`,
-    description: mode.summary,
+    title: `${MODES[mode].label} · Saif Sayyad`,
+    description: MODES[mode].summary,
     images: [{ url: `${SITE_URL}/api/og?mode=support` }],
   },
 };
 
-export default function SupportPage() {
+export default async function SupportPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ project?: string }>;
+}) {
+  const { project } = await searchParams;
   return (
     <>
       <Hero />
       <ModeSwitcher />
       <StickyDock />
+      <ProofStrip />
+      <SupportFlow />
+      <BentoGrid mode={mode} openProjectId={project} />
     </>
   );
 }
