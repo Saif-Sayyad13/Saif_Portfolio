@@ -43,13 +43,13 @@ export default function TopologyMap({ accent }: { accent: string }) {
           className="text-64"
           style={{ maxWidth: '700px', margin: '0 auto' }}
         >
-          {EDGES.map((e, i) => {
+          {EDGES.map((e) => {
             const a = NODES.find((n) => n.id === e.from)!;
             const b = NODES.find((n) => n.id === e.to)!;
             const active = hovered === e.from || hovered === e.to;
             return (
               <line
-                key={i}
+                key={`${e.from}-${e.to}`}
                 x1={a.x}
                 y1={a.y}
                 x2={b.x}

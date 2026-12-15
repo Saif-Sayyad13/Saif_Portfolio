@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { X, Terminal, Power } from 'lucide-react';
 import { profile } from '@/data/profile';
 
-type TerminalMessage = { text: string; type: 'input' | 'output' | 'error' | 'info' };
+type TerminalMessage = { id: string; text: string; type: 'input' | 'output' | 'error' | 'info' };
 
 const WELCOME = `saif@portfolio:~$ _
 Type 'help' for available commands. Press \` to hide.`;
@@ -34,7 +34,7 @@ export function HiddenTerminal() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<TerminalMessage[]>([
-    { text: WELCOME, type: 'info' },
+    { id: 'welcome', text: WELCOME, type: 'info' },
   ]);
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -64,7 +64,10 @@ export function HiddenTerminal() {
       if (e.key === 'Enter') {
         e.preventDefault();
         const value = input.trim();
-        setHistory((prev) => [...prev, { text: `saif@portfolio:~$ ${value}`, type: 'input' }]);
+        setHistory((prev) => [
+          ...prev,
+          { id: crypto.randomUUID(), text: `saif@portfolio:~$ ${value}`, type: 'input' },
+        ]);
         setInput('');
         const output = runCommand(value);
         setHistory((prev) => [...prev, output]);
@@ -86,24 +89,32 @@ export function HiddenTerminal() {
 
   const runCommand = (cmd: string): TerminalMessage => {
     const c = cmd.toLowerCase().trim();
-    if (!c) return { text: '', type: 'output' };
+    if (!c) return { id: crypto.randomUUID(), text: '', type: 'output' };
     switch (c) {
       case 'help':
-        return { text: HELP, type: 'output' };
+        return { id: crypto.randomUUID(), text: HELP, type: 'output' };
       case 'whoami':
-        return { text: WHOAMI, type: 'output' };
+        return { id: crypto.randomUUID(), text: WHOAMI, type: 'output' };
       case 'projects':
-        return { text: PROJECTS, type: 'output' };
+        return { id: crypto.randomUUID(), text: PROJECTS, type: 'output' };
       case 'contact':
-        return { text: CONTACT, type: 'output' };
+        return { id: crypto.randomUUID(), text: CONTACT, type: 'output' };
       case 'clear':
-        setHistory([{ text: WELCOME, type: 'info' }]);
-        return { text: '', type: 'output' };
+        setHistory([{ id: 'welcome', text: WELCOME, type: 'info' }]);
+        return { id: crypto.randomUUID(), text: '', type: 'output' };
       case 'exit':
         setOpen(false);
-        return { text: 'Terminal hidden. Press Ctrl+` to reopen.', type: 'info' };
+        return {
+          id: crypto.randomUUID(),
+          text: 'Terminal hidden. Press Ctrl+` to reopen.',
+          type: 'info',
+        };
       default:
-        return { text: `command not found: ${cmd}\nType 'help' for available commands.`, type: 'error' };
+        return {
+          id: crypto.randomUUID(),
+          text: `command not found: ${cmd}\nType 'help' for available commands.`,
+          type: 'error',
+        };
     }
   };
 
@@ -124,7 +135,7 @@ export function HiddenTerminal() {
         <div className="flex gap-1.5">
           <button
             onClick={() => {
-              setHistory([{ text: WELCOME, type: 'info' }]);
+              setHistory([{ id: 'welcome', text: WELCOME, type: 'info' }]);
               setInput('');
             }}
             className="rounded px-2.5 py-1 text-[10px] hover:bg-white/5 transition"
@@ -143,8 +154,8 @@ export function HiddenTerminal() {
         </div>
       </div>
       <div className="flex-1 overflow-auto p-4 space-y-2" ref={scrollRef}>
-        {history.map((msg, i) => (
-          <div key={i} className="whitespace-pre break-words">
+        {history.map((msg) => (
+          <div key={msg.id} className="whitespace-pre break-words">
             {msg.type === 'input' && <span className="text-40">&gt;</span>}
             <span
               className={

@@ -14,11 +14,24 @@ export type Mode = 'ai-ml' | 'dev' | 'support';
 export default function Mesh3D({ mode, accent }: { mode: Mode; accent: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
-  const reduced =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lowPower =
-    typeof navigator !== 'undefined' && (navigator as Navigator & { connection?: { saveData?: boolean } })
-      .connection?.saveData === true;
+  const [reduced, setReduced] = useState(false);
+  const [lowPower, setLowPower] = useState(false);
+
+  // matchMedia / navigator.connection are read in effects, never during render,
+  // so the first render matches between server and client.
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const h = () => setReduced(mq.matches);
+    mq.addEventListener('change', h);
+    return () => mq.removeEventListener('change', h);
+  }, []);
+
+  useEffect(() => {
+    setLowPower(
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true,
+    );
+  }, []);
 
   useEffect(() => {
     let observer: IntersectionObserver | undefined;

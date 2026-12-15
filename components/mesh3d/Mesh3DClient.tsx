@@ -14,7 +14,9 @@ interface Mesh3DClientProps {
   paused: boolean;
 }
 
-export default function Mesh3DClient({ mode, accent, paused }: Mesh3DClientProps) {
+// All R3F hooks live in MeshScene, which is always rendered inside <Canvas>.
+// Mesh3DClient itself mounts the Canvas and must never call useFrame/useThree.
+function MeshScene({ mode, accent, paused }: Mesh3DClientProps) {
   const positionsRef = useRef<Float32Array>(new Float32Array(NODE_COUNT * 3));
   const targetsRef = useRef<Float32Array>(new Float32Array(NODE_COUNT * 3));
   const colorsRef = useRef<Float32Array>(new Float32Array(NODE_COUNT * 3));
@@ -148,15 +150,23 @@ export default function Mesh3DClient({ mode, accent, paused }: Mesh3DClientProps
   });
 
   return (
-    <Canvas camera={{ position: [0, 0, 5.6], fov: 45 }} dpr={[1, 1.5]}>
-      <ambientLight intensity={0.5} />
-      <pointLight position={[4, 4, 5]} intensity={0.5} />
+    <>
       <mesh ref={pointsRef} geometry={pointsGeo}>
         <pointsMaterial size={0.055} vertexColors transparent opacity={0.9} sizeAttenuation />
       </mesh>
       <lineSegments ref={linesRef} geometry={linesGeo}>
         <lineBasicMaterial vertexColors transparent opacity={0.2} />
       </lineSegments>
+    </>
+  );
+}
+
+export default function Mesh3DClient({ mode, accent, paused }: Mesh3DClientProps) {
+  return (
+    <Canvas camera={{ position: [0, 0, 5.6], fov: 45 }} dpr={[1, 1.5]}>
+      <ambientLight intensity={0.5} />
+      <pointLight position={[4, 4, 5]} intensity={0.5} />
+      <MeshScene mode={mode} accent={accent} paused={paused} />
     </Canvas>
   );
 }

@@ -8,11 +8,16 @@ interface HeatmapProps {
   accent: string;
 }
 
-function groupByWeek(days: ContributionDay[]): ContributionDay[][] {
+interface WeekGroup {
+  key: string;
+  days: ContributionDay[];
+}
+
+function groupByWeek(days: ContributionDay[]): WeekGroup[] {
   if (days.length === 0) return [];
   // Sort descending by date (newest first), GitHub's API returns oldest-first typically
   const sorted = [...days].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  const weeks: ContributionDay[][] = [];
+  const weeks: WeekGroup[] = [];
   let currentWeek: ContributionDay[] = [];
   let currentWeekKey: string | null = null;
 
@@ -24,18 +29,18 @@ function groupByWeek(days: ContributionDay[]): ContributionDay[][] {
     sunday.setDate(d.getDate() - dayOfWeek);
     const key = sunday.toDateString();
     if (key !== currentWeekKey) {
-      if (currentWeek.length > 0) weeks.push(currentWeek);
+      if (currentWeek.length > 0) weeks.push({ key: currentWeekKey!, days: currentWeek });
       currentWeek = [];
       currentWeekKey = key;
     }
     currentWeek.push(day);
   }
-  if (currentWeek.length > 0) weeks.push(currentWeek);
+  if (currentWeek.length > 0) weeks.push({ key: currentWeekKey!, days: currentWeek });
   return weeks;
 }
 
 export default function Heatmap({ contributions, accent }: HeatmapProps) {
-  const [weeks, setWeeks] = useState<ContributionDay[][]>([]);
+  const [weeks, setWeeks] = useState<WeekGroup[]>([]);
 
   useEffect(() => {
     if (contributions.length > 0) {
@@ -57,9 +62,9 @@ export default function Heatmap({ contributions, accent }: HeatmapProps) {
         </div>
       ) : (
         <div className="flex items-end gap-1">
-          {weeks.map((week, wi) => (
-            <div key={wi} className="flex flex-col-reverse gap-0.5">
-              {week.map((day) => (
+          {weeks.map((week) => (
+            <div key={week.key} className="flex flex-col-reverse gap-0.5">
+              {week.days.map((day) => (
                 <div
                   key={day.date}
                   className="w-2 h-2 rounded-sm"

@@ -43,12 +43,13 @@ export default function RootLayout({
           Skip to content
         </a>
         <ModeProvider>
-          <Boot />
-          <main id="main-content" tabIndex={-1}>
-            {children}
-          </main>
-          <CommandPalette />
-          <HiddenTerminal />
+          <Boot>
+            <main id="main-content" tabIndex={-1}>
+              {children}
+            </main>
+            <CommandPalette />
+            <HiddenTerminal />
+          </Boot>
         </ModeProvider>
       </body>
     </html>

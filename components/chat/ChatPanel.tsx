@@ -6,6 +6,7 @@ import { Send, MessageCircle, X, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface Message {
+  id: string;
   role: 'user' | 'assistant';
   content: string;
 }
@@ -48,19 +49,20 @@ export function ChatPanel() {
 
   const sendChip = (text: string) => {
     setInput(text);
-    handleSend();
+    handleSend(text);
   };
 
-  const handleSend = useCallback(async () => {
-    const text = input.trim();
-    if (!text || sending) return;
+  const handleSend = useCallback(
+    async (text?: string) => {
+      const value = text ?? input.trim();
+      if (!value || sending) return;
 
-    const userMessage: Message = { role: 'user', content: text };
-    setMessages((prev) => [...prev, userMessage]);
-    setInput('');
-    setSending(true);
-    setRateLimited(false);
-    inputRef.current?.focus();
+      const userMessage: Message = { role: 'user', content: value, id: crypto.randomUUID() };
+      setMessages((prev) => [...prev, userMessage]);
+      setInput('');
+      setSending(true);
+      setRateLimited(false);
+      inputRef.current?.focus();
 
     try {
       const res = await fetch('/api/chat', {
@@ -78,6 +80,7 @@ export function ChatPanel() {
 
       if (!res.ok || !data.reply) {
         const assistant: Message = {
+          id: crypto.randomUUID(),
           role: 'assistant',
           content:
             data.error ||
@@ -91,11 +94,15 @@ export function ChatPanel() {
       const reply = data.reply;
       setSource(data.source ?? null);
       setRateLimited(!!data.rateLimited);
-      setMessages((prev) => [...prev, { role: 'assistant', content: reply }]);
+      setMessages((prev) => [
+        ...prev,
+        { role: 'assistant', content: reply, id: crypto.randomUUID() },
+      ]);
     } catch {
       setMessages((prev) => [
         ...prev,
         {
+          id: crypto.randomUUID(),
           role: 'assistant',
           content: "I'm having trouble connecting. Try emailing Saif directly.",
         },
@@ -104,7 +111,9 @@ export function ChatPanel() {
     } finally {
       setSending(false);
     }
-  }, [input, mode, sending]);
+  },
+  [input, mode, sending],
+);
 
   const toggle = () => {
     setOpen((prev) => {
@@ -165,9 +174,9 @@ export function ChatPanel() {
                   </p>
                 </div>
               )}
-              {messages.map((msg, i) => (
+              {messages.map((msg) => (
                 <div
-                  key={i}
+                  key={msg.id}
                   className={`max-w-[85%] ${
                     msg.role === 'user' ? 'ml-auto text-right' : 'mr-auto text-left'
                   }`}
@@ -210,16 +219,16 @@ export function ChatPanel() {
                 />
                 <Button
                   disabled={sending || !input.trim()}
-                  onClick={handleSend}
+                  onClick={() => handleSend()}
                   className="px-4"
                 >
                   <Send size={16} className="-mt-0.5" />
                 </Button>
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
-                {chips.map((chip, i) => (
+                {chips.map((chip) => (
                   <button
-                    key={i}
+                    key={chip}
                     onClick={() => sendChip(chip)}
                     className="rounded border border-white/10 bg-white/3 px-2.5 py-1 text-[10px] font-mono text-40 hover:bg-white/6 hover:text-92 transition"
                   >
