@@ -43,7 +43,7 @@ export default async function AiMlPage({
       <LifeChapters />
       <section id="contact" className="relative bg-base border-t border-white/5 py-24">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-40 text-right font-mono text-[10px] uppercase tracking-widest mb-8 lg:mb-12">
+          <div className="text-92 text-right font-mono text-[10px] uppercase tracking-widest mb-8 lg:mb-12">
             contact
           </div>
           <div className="max-w-md lg:max-w-lg mx-auto">

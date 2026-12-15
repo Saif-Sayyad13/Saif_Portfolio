@@ -172,16 +172,22 @@ const AI_ML: ResumeConfig = {
   ],
   leadership: [
     {
-      role: 'Class Representative (CR)',
-      org: 'GHRCEM, Pune — B.Tech AI',
-      period: '1st Year – Final Year (2022 – 2026)',
-      detail: 'Elected Class Representative across all four years of engineering; bridge between students and faculty.',
+      role: 'Rank #12 across Asia',
+      org: 'Mood Indigo 2025, IIT Bombay',
+      period: '2025',
+      detail: 'Top competitive rank across Asia at IIT Bombay’s national college festival.',
     },
     {
-      role: 'NSS Captain',
-      org: 'National Service Scheme (NSS)',
-      period: 'Final Year · 2 years active volunteer',
-      detail: 'Led rural outreach camps, blood donation camps, and cooked meals for camp teams by hand.',
+      role: 'Public Relations Head',
+      org: 'AI Coding Club, GHRCEM',
+      period: 'College tenure',
+      detail: 'Community and external communications for the campus coding club.',
+    },
+    {
+      role: 'Finance & Sponsorship Head',
+      org: 'Entrepreneurship Cell (E-Cell), GHRCEM',
+      period: 'College tenure',
+      detail: 'Budgets and sponsor relations for the entrepreneurship cell.',
     },
   ],
 };
@@ -285,16 +291,22 @@ const DEV: ResumeConfig = {
   education: AI_ML.education,
   leadership: [
     {
-      role: 'Class Representative (CR)',
-      org: 'GHRCEM, Pune — B.Tech AI',
-      period: '1st Year – Final Year (2022 – 2026)',
-      detail: 'Elected Class Representative across all four years of engineering.',
+      role: 'Rank #12 across Asia',
+      org: 'Mood Indigo 2025, IIT Bombay',
+      period: '2025',
+      detail: 'Top competitive rank across Asia at IIT Bombay’s national college festival.',
     },
     {
-      role: "President — Fresher's Party",
-      org: 'GHRCEM Campus Events',
+      role: 'Public Relations Head',
+      org: 'AI Coding Club, GHRCEM',
       period: 'College tenure',
-      detail: 'Conceptualized, hosted, and executed 13+ major college events.',
+      detail: 'Community and external communications for the campus coding club.',
+    },
+    {
+      role: 'Finance & Sponsorship Head',
+      org: 'Entrepreneurship Cell (E-Cell), GHRCEM',
+      period: 'College tenure',
+      detail: 'Budgets and sponsor relations for the entrepreneurship cell.',
     },
   ],
 };
@@ -399,16 +411,22 @@ const QA: ResumeConfig = {
   education: AI_ML.education,
   leadership: [
     {
-      role: 'Class Representative (CR)',
-      org: 'GHRCEM, Pune — B.Tech AI',
-      period: '1st Year – Final Year (2022 – 2026)',
-      detail: 'Elected Class Representative across all four years of engineering.',
+      role: 'Rank #12 across Asia',
+      org: 'Mood Indigo 2025, IIT Bombay',
+      period: '2025',
+      detail: 'Top competitive rank across Asia at IIT Bombay’s national college festival.',
     },
     {
-      role: 'NSS Captain',
-      org: 'National Service Scheme (NSS)',
-      period: 'Final Year · 2 years active volunteer',
-      detail: 'Organized community blood donation camps end-to-end and led rural outreach teams.',
+      role: 'Public Relations Head',
+      org: 'AI Coding Club, GHRCEM',
+      period: 'College tenure',
+      detail: 'Community and external communications for the campus coding club.',
+    },
+    {
+      role: 'Finance & Sponsorship Head',
+      org: 'Entrepreneurship Cell (E-Cell), GHRCEM',
+      period: 'College tenure',
+      detail: 'Budgets and sponsor relations for the entrepreneurship cell.',
     },
   ],
 };
@@ -424,8 +442,8 @@ const SUPPORT: ResumeConfig = {
   summary:
     'Support engineer debugging live applications and explaining complex backend and ML concepts in plain English. '
     + 'Production reliability for Despion AI and HealthBridge AI — incident triage, API/log debugging, cloud '
-    + 'operations (Vercel, Render, Oracle Cloud), and clear stakeholder communication. Proven people leadership: '
-    + '4-year Class Representative, President of Fresher\'s Party (13+ events), NSS Captain.',
+    + 'operations (Vercel, Render, Oracle Cloud), and clear stakeholder communication. Proven campus leadership: '
+    + 'PR Head (AI Coding Club) and Finance & Sponsorship Head (E-Cell), GHRCEM.',
   skills: [
     'Technical Troubleshooting',
     'Root-Cause Analysis',
@@ -487,22 +505,22 @@ const SUPPORT: ResumeConfig = {
   education: AI_ML.education,
   leadership: [
     {
-      role: 'Class Representative (CR)',
-      org: 'GHRCEM, Pune — B.Tech AI',
-      period: '1st Year – Final Year (2022 – 2026)',
-      detail: 'Elected Class Representative across all four years; bridge between students and faculty.',
+      role: 'Rank #12 across Asia',
+      org: 'Mood Indigo 2025, IIT Bombay',
+      period: '2025',
+      detail: 'Top competitive rank across Asia at IIT Bombay’s national college festival.',
     },
     {
-      role: "President — Fresher's Party",
-      org: 'GHRCEM Campus Events',
+      role: 'Public Relations Head',
+      org: 'AI Coding Club, GHRCEM',
       period: 'College tenure',
-      detail: 'Conceptualized, hosted, and executed 13+ major campus events; PR Head (AI Coding Club) and Finance & Sponsorship Head (E-Cell).',
+      detail: 'Community and external communications for the campus coding club.',
     },
     {
-      role: 'NSS Captain',
-      org: 'National Service Scheme (NSS)',
-      period: 'Final Year · 2 years active volunteer',
-      detail: 'Led rural outreach camps and organized community blood donation camps end-to-end.',
+      role: 'Finance & Sponsorship Head',
+      org: 'Entrepreneurship Cell (E-Cell), GHRCEM',
+      period: 'College tenure',
+      detail: 'Budgets and sponsor relations for the entrepreneurship cell.',
     },
   ],
 };

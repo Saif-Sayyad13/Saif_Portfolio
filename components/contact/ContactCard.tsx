@@ -18,29 +18,29 @@ export function ContactCard() {
 
   const items: ContactItem[] = [
     {
-      icon: <Mail size={14} className="-mt-0.5" />,
+      icon: <Mail size={14} className="-mt-0.5 text-[#E4E4E7]" />,
       label: 'Email',
       value: profile.contact.email,
       href: `mailto:${profile.contact.email}?subject=Hiring%20Saif`,
     },
     {
-      icon: <Phone size={14} className="-mt-0.5" />,
+      icon: <Phone size={14} className="-mt-0.5 text-[#E4E4E7]" />,
       label: 'Phone',
       value: profile.contact.phone,
     },
     {
-      icon: <MapPin size={14} className="-mt-0.5" />,
+      icon: <MapPin size={14} className="-mt-0.5 text-[#E4E4E7]" />,
       label: 'Location',
       value: profile.contact.location,
     },
     {
-      icon: <ExternalLink size={14} className="-mt-0.5" />,
+      icon: <ExternalLink size={14} className="-mt-0.5 text-[#E4E4E7]" />,
       label: 'LinkedIn',
       value: profile.contact.linkedin,
       href: profile.contact.linkedin,
     },
     {
-      icon: <Link size={14} className="-mt-0.5" />,
+      icon: <Link size={14} className="-mt-0.5 text-[#E4E4E7]" />,
       label: 'GitHub',
       value: profile.contact.github,
       href: profile.contact.github,
@@ -48,10 +48,10 @@ export function ContactCard() {
   ];
 
   return (
-    <section className="surface p-6 shadow" aria-labelledby="contact-card-heading">
+    <section className="bg-[#111114] border border-white/15 rounded-xl p-6 shadow" aria-labelledby="contact-card-heading">
       <h2
         id="contact-card-heading"
-        className="text-xs font-mono text-40 uppercase tracking-widest mb-4"
+        className="text-xs font-mono text-[#FAFAFA] uppercase tracking-widest mb-4"
       >
         contact
       </h2>
@@ -62,7 +62,7 @@ export function ContactCard() {
             <div key={item.label} className="flex items-start gap-3">
               <div className="flex-shrink-0 mt-0.5">{item.icon}</div>
               <div className="flex-1 min-w-0">
-                <p className="text-[10px] font-mono text-40 uppercase tracking-wider">
+                <p className="text-[10px] font-mono text-[#A1A1AA] uppercase tracking-wider">
                   {item.label}
                 </p>
                 {isLinked ? (
@@ -70,12 +70,12 @@ export function ContactCard() {
                     href={item.href}
                     target="_blank"
                     rel="noopener"
-                    className="text-92 text-sm font-mono hover:text-92 transition underline underline-offset-4"
+                    className="text-[#E4E4E7] text-sm font-mono hover:text-[#FAFAFA] transition underline underline-offset-4"
                   >
                     {item.value}
                   </a>
                 ) : (
-                  <p className="text-92 text-sm font-mono break-all">{item.value}</p>
+                  <p className="text-[#E4E4E7] text-sm font-mono break-all">{item.value}</p>
                 )}
               </div>
             </div>
@@ -89,7 +89,7 @@ export function ContactCard() {
         <Download size={16} className="mr-2 -mt-0.5" />
         Download Resume ({config.label})
       </a>
-      <p className="mt-5 text-[10px] font-mono text-40 text-center">
+      <p className="mt-5 text-[10px] font-mono text-[#A1A1AA] text-center">
         {profile.statusBadge}
       </p>
     </section>

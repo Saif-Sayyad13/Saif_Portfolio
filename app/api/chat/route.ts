@@ -59,6 +59,11 @@ export async function POST(req: Request) {
 
   // 1) Gemini (gemini-2.5-flash) streamed response.
   const apiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  if (!apiKey) {
+    console.error(
+      '[saif-ai] GEMINI_API_KEY is missing — falling back to offline replies. Set GEMINI_API_KEY in .env.local to enable live Gemini.',
+    );
+  }
   if (apiKey) {
     try {
       useGeminiApiKey();

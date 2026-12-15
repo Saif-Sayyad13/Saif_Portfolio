@@ -33,6 +33,7 @@ const config: Config = {
         mono: ['var(--font-ibm-plex-mono)', 'ui-monospace', 'monospace'],
       },
       borderRadius: { DEFAULT: '10px' },
+      height: { dvh: 'dvh' },
       boxShadow: {
         DEFAULT: '0 24px 48px -12px rgba(0, 0, 0, 0.55)',
       },

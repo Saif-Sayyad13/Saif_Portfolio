@@ -87,20 +87,20 @@ export function Hero() {
         </div>
         <div className="col-span-12 lg:col-span-5 hidden lg:block flex flex-col justify-between">
           <div className="text-40 text-right font-mono text-[11px] uppercase tracking-widest leading-relaxed">
-            <a href={profile.contact.linkedin} className="hover:text-92 transition">
+            <a href={profile.contact.linkedin} className="text-[#E4E4E7] hover:text-[#FAFAFA] transition">
               linkedin.com/in/saifsayyad13
             </a>
-            <a href={profile.contact.github} className="mt-2 hover:text-92 transition">
+            <a href={profile.contact.github} className="mt-2 text-[#E4E4E7] hover:text-[#FAFAFA] transition">
               github.com/Saif-Sayyad13
             </a>
             <a
               href="/chapters"
-              className="mt-2 block hover:text-92 transition"
+              className="mt-2 block text-[#E4E4E7] hover:text-[#FAFAFA] transition"
             >
               Beyond the Code chapters
             </a>
           </div>
-          <div className="text-[10px] font-mono text-40 uppercase tracking-wider">
+          <div className="text-[10px] font-mono text-[#A1A1AA] uppercase tracking-wider">
             ● available for hire · b.tech ai '26
           </div>
         </div>

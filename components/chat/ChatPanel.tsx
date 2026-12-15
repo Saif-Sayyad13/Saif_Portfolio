@@ -146,7 +146,7 @@ export function ChatPanel() {
   const [sending, setSending] = useState(false);
   const [lastError, setLastError] = useState<string | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const scrollAnchor = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const chips = STARTER_PROMPTS[mode];
 
@@ -165,10 +165,20 @@ export function ChatPanel() {
     return () => window.removeEventListener('keydown', onKey);
   }, [isOpen]);
 
-  // Auto-scroll to the newest message.
+  // Lock background page scroll while the drawer is open; restore on close/unmount.
   useEffect(() => {
     if (isOpen) {
-      scrollAnchor.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
+  // Auto-scroll to the newest message on every new message and every streaming chunk.
+  useEffect(() => {
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
   }, [messages, isOpen]);
 
@@ -303,9 +313,9 @@ export function ChatPanel() {
         aria-hidden="true"
       />
       <div
-        className="fixed top-0 right-0 z-[9999] h-[dvh] w-full sm:w-[440px] bg-[#09090B] border-l border-white/10 shadow-2xl flex flex-col"
+        className="fixed top-0 right-0 h-dvh w-full sm:w-[440px] flex flex-col overflow-hidden bg-[#09090B] z-[9999]"
       >
-        <header className="flex items-center justify-between gap-2 px-5 py-4 border-b border-white/10 bg-[#09090B]/80 backdrop-blur-md">
+        <header className="shrink-0 flex items-center justify-between gap-2 px-5 py-4 border-b border-white/10 bg-[#09090B]/80 backdrop-blur-md">
           <div className="flex items-center gap-2.5">
             <div className="h-2 w-2 rounded-full bg-[#3DDC97] animate-pulse" aria-hidden="true" />
             <div className="flex flex-col">
@@ -334,7 +344,7 @@ export function ChatPanel() {
           </div>
         </header>
 
-        <div ref={scrollAnchor} className="flex-1 overflow-y-auto p-6 md:p-8 space-y-4 bg-[#09090B]">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-4 bg-[#09090B]">
           {messages.length === 0 && (
             <div className="text-center py-12">
               <div className="mx-auto mb-4 rounded border border-white/10 bg-[#0A0A0B] px-4 py-2 text-[10px] font-mono text-40 uppercase tracking-wider">
@@ -390,12 +400,13 @@ export function ChatPanel() {
               )}
             </div>
           ))}
+          <div ref={messagesEndRef} />
           {sending && !messages.some((m) => m.streaming) && (
             <div className="flex justify-center mb-2">{typingDots}</div>
           )}
         </div>
 
-        <div className="border-t border-white/10 p-4">
+        <div className="shrink-0 border-t border-white/10 p-4">
           <div className="border border-white/15 rounded-xl p-1 flex items-center gap-2 bg-[#121215]">
             <textarea
               ref={inputRef}
