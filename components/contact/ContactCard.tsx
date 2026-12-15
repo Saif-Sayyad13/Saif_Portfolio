@@ -1,6 +1,7 @@
 'use client';
 
-import { ExternalLink, Link, Mail, MapPin, Phone, Download } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink, Link, Mail, MapPin, Phone, Download, Copy, Check } from 'lucide-react';
 import { useMode } from '@/lib/mode-context';
 import { MODES } from '@/lib/mode-config';
 import { profile } from '@/data/profile';
@@ -10,11 +11,13 @@ interface ContactItem {
   label: string;
   value: string;
   href?: string;
+  copyable?: boolean;
 }
 
 export function ContactCard() {
   const { config } = useMode();
   const resumeUrl = MODES[config.id].resume;
+  const [copied, setCopied] = useState<string | null>(null);
 
   const items: ContactItem[] = [
     {
@@ -22,11 +25,13 @@ export function ContactCard() {
       label: 'Email',
       value: profile.contact.email,
       href: `mailto:${profile.contact.email}?subject=Hiring%20Saif`,
+      copyable: true,
     },
     {
       icon: <Phone size={14} className="-mt-0.5 text-[#E4E4E7]" />,
       label: 'Phone',
       value: profile.contact.phone,
+      copyable: true,
     },
     {
       icon: <MapPin size={14} className="-mt-0.5 text-[#E4E4E7]" />,
@@ -47,6 +52,12 @@ export function ContactCard() {
     },
   ];
 
+  const handleCopy = async (value: string) => {
+    await navigator.clipboard.writeText(value);
+    setCopied(value);
+    setTimeout(() => setCopied(null), 2000);
+  };
+
   return (
     <section className="bg-[#111114] border border-white/15 rounded-xl p-6 shadow" aria-labelledby="contact-card-heading">
       <h2
@@ -58,6 +69,7 @@ export function ContactCard() {
       <div className="space-y-3">
         {items.map((item) => {
           const isLinked = !!item.href;
+          const isCopying = copied === item.value;
           return (
             <div key={item.label} className="flex items-start gap-3">
               <div className="flex-shrink-0 mt-0.5">{item.icon}</div>
@@ -65,7 +77,25 @@ export function ContactCard() {
                 <p className="text-[10px] font-mono text-[#A1A1AA] uppercase tracking-wider">
                   {item.label}
                 </p>
-                {isLinked ? (
+                {item.copyable ? (
+                  <button
+                    onClick={() => handleCopy(item.value)}
+                    title={isCopying ? 'Copied!' : `Copy ${item.value}`}
+                    className="flex items-center gap-2 rounded border border-white/15 bg-[#141418] px-3 py-1.5 text-[#E4E4E7] text-[11px] font-mono break-all hover:bg-white/5 hover:text-[#FAFAFA] transition"
+                  >
+                    {isCopying ? (
+                      <>
+                        <Check size={13} strokeWidth={2.5} />
+                        <span className="text-[#3DDC97]">Copied ✓</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={13} strokeWidth={2.5} />
+                        <span>{item.value}</span>
+                      </>
+                    )}
+                  </button>
+                ) : isLinked ? (
                   <a
                     href={item.href}
                     target="_blank"
