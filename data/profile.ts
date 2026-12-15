@@ -226,7 +226,7 @@ Architecture: a zero-dependency, single-page client app — vanilla HTML/CSS/JS 
 
 Impact: build, preview, and download a polished résumé entirely in the browser, with nothing uploaded anywhere — works fully offline, on desktop and phones.`,
       status: 'Live',
-      liveUrl: 'https://resume-forge-virid-one.vercel.app',
+      liveUrl: 'https://resumeforge-six-gold.vercel.app',
       repoUrl: 'https://github.com/Saif-Sayyad13/Resume_Forge',
       tech: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'html2canvas', 'jsPDF', 'Node.js'],
       leadIn: ['dev', 'ai-ml'],
