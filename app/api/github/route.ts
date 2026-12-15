@@ -1,15 +1,14 @@
 import { NextResponse } from 'next/server';
+import { getGitHubData } from '@/lib/github';
 
-// Phase 1 stub. Implemented for real in Phase 4 (live GitHub API, revalidate 1800s,
-// contribution heatmap via GraphQL, fallback-github.json fallback).
 export const revalidate = 1800;
 export const dynamic = 'auto';
 
 export async function GET() {
-  return NextResponse.json({
-    repos: [],
-    activity: [],
-    synced: null,
-    source: 'stub-phase-1',
+  const data = await getGitHubData();
+  return NextResponse.json(data, {
+    headers: {
+      'cache-control': 'public, max-age=1800, stale-while-revalidate=86400',
+    },
   });
 }

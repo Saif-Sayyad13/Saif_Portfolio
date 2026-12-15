@@ -7,6 +7,7 @@ import { StickyDock } from '@/components/mode-switcher/StickyDock';
 import { ProofStrip } from '@/components/proof-strip/ProofStrip';
 import TopologyMap from '@/components/topology-map/TopologyMap';
 import { BentoGrid } from '@/components/projects/bento-grid';
+import Pulse from '@/components/pulse/Pulse';
 import { type Mode } from '@/data/profile';
 
 const mode: Mode = 'dev';
@@ -36,6 +37,7 @@ export default async function DevPage({
       <ProofStrip />
       <TopologyMap accent={MODES[mode].accent} />
       <BentoGrid mode={mode} openProjectId={project} />
+      <Pulse accent={MODES[mode].accent} />
     </>
   );
 }

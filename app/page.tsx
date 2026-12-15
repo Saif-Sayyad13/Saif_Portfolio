@@ -7,6 +7,7 @@ import { StickyDock } from '@/components/mode-switcher/StickyDock';
 import { ProofStrip } from '@/components/proof-strip/ProofStrip';
 import RAGVisualizer from '@/components/rag-visualizer/RAGVisualizer';
 import { BentoGrid } from '@/components/projects/bento-grid';
+import Pulse from '@/components/pulse/Pulse';
 import { type Mode } from '@/data/profile';
 
 const mode: Mode = 'ai-ml';
@@ -36,6 +37,7 @@ export default async function AiMlPage({
       <ProofStrip />
       <RAGVisualizer accent={MODES[mode].accent} />
       <BentoGrid mode={mode} openProjectId={project} />
+      <Pulse accent={MODES[mode].accent} />
     </>
   );
 }
