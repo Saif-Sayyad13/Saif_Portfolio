@@ -1,0 +1,1 @@
+- [Design system decisions](memory/design-system-decisions.md) — flat per-mode accents (#7C8CFF / #3DDC97 / #FFB454), editorial layout rules, copy voice, skipped assets with slots in data/assets.ts
