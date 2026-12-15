@@ -11,12 +11,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: '#09090B',
-        border: 'rgba(255, 255, 255, 0.08)',
-        panel: '#09090B',
-        card: '#111114',
+        base: '#060608',
+        border: 'rgba(255, 255, 255, 0.06)',
+        panel: '#060608',
+        card: '#0D0D11',
         text: {
-          92: '#F4F4F5',
+          92: '#FAFAFA',
           64: '#A1A1AA',
           40: '#71717A',
         },

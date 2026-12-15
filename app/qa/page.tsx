@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { MODES } from '@/lib/mode-config';
 import { SITE_URL } from '@/lib/site';
 import { Hero } from '@/components/hero/Hero';
-import { ModeSwitcher } from '@/components/mode-switcher/ModeSwitcher';
-import { StickyDock } from '@/components/mode-switcher/StickyDock';
+import { StickyTopNav } from '@/components/nav/StickyTopNav';
 import { ProofStrip } from '@/components/proof-strip/ProofStrip';
 import { TestingShowcase } from '@/components/qa-section/TestingShowcase';
 import { BentoGrid } from '@/components/projects/bento-grid';
@@ -32,9 +31,8 @@ export default async function QaPage({
   const { project } = await searchParams;
   return (
     <>
+      <StickyTopNav />
       <Hero />
-      <ModeSwitcher />
-      <StickyDock />
       <ProofStrip />
       <TestingShowcase />
       <BentoGrid mode={mode} openProjectId={project} />

@@ -7,45 +7,44 @@ export function ProofStrip() {
   const ieee = profile.projects.find((p) => p.publication);
 
   return (
-    <section className="border-t border-white/5 bg-white/3">
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-6 items-start">
-        <div className="surface p-6 shadow">
-          <p className="text-[10px] font-mono text-40 uppercase tracking-widest mb-2">publication</p>
-          <p className="text-lg font-display font-700 text-92 leading-tight">
-            {ieee?.name}
-          </p>
-          <p className="mt-3 text-[11px] font-mono text-64">{ieee?.tagline}</p>
-        </div>
-        <div className="surface p-6 shadow">
-          <p className="text-[10px] font-mono text-40 uppercase tracking-widest mb-2">competition</p>
-          <p className="text-lg font-display font-700 text-92 leading-tight">
-            Mood Indigo 2025 · IIT Bombay
-          </p>
-          <p className="mt-3 text-[11px] font-mono text-64">Rank #12 across Asia</p>
-        </div>
-        <div className="surface p-6 shadow">
-          <p className="text-[10px] font-mono text-40 uppercase tracking-widest mb-2">live deployments</p>
-          <p className="text-3xl font-display font-800 text-92">{live}</p>
-          <p className="mt-3 text-[11px] font-mono text-64">Despion AI · HealthBridge AI</p>
-        </div>
-        <div className="surface p-6 shadow flex flex-col justify-between">
-          <div>
-            <p className="text-[10px] font-mono text-40 uppercase tracking-widest mb-2">availability</p>
-            <p className="text-lg font-display font-700 text-92">{profile.statusBadge}</p>
+    <section className="border-t border-white/[0.06] bg-[#060608]">
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-8 items-start">
+          {/* 01 · Dataset / research */}
+          <div className="col-span-3">
+            <p className="text-[10px] font-mono text-[#A1A1AA] uppercase tracking-[0.14em] mb-2">
+              dataset trained
+            </p>
+            <p className="text-2xl font-display font-700 text-92 leading-[1.08]">23,000+</p>
+            <p className="mt-1 text-[11px] font-mono text-[#A1A1AA]">
+              UTKFace Images · {ieee?.name ? '81.12% IEEE CNN' : 'IEEE CNN'}
+            </p>
           </div>
-          <div className="mt-4">
-            <a
-              href={profile.contact.linkedin}
-              className="inline-flex items-center gap-2 rounded border border-white/10 px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider hover:bg-white/5 transition"
-            >
-              linkedin
-            </a>
-            <a
-              href={profile.contact.github}
-              className="mt-2 inline-flex items-center gap-2 rounded border border-white/10 px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider hover:bg-white/5 transition"
-            >
-              github
-            </a>
+          {/* 02 · Repositories */}
+          <div className="col-span-3">
+            <p className="text-[10px] font-mono text-[#A1A1AA] uppercase tracking-[0.14em] mb-2">
+              repositories
+            </p>
+            <p className="text-2xl font-display font-700 text-92 leading-[1.08]">26+</p>
+            <p className="mt-1 text-[11px] font-mono text-[#A1A1AA]">GitHub · Python</p>
+          </div>
+          {/* 03 · Competition */}
+          <div className="col-span-3">
+            <p className="text-[10px] font-mono text-[#A1A1AA] uppercase tracking-[0.14em] mb-2">
+              competition
+            </p>
+            <p className="text-2xl font-display font-700 text-92 leading-[1.08]">#12</p>
+            <p className="mt-1 text-[11px] font-mono text-[#A1A1AA]">
+              Across Asia — IIT Bombay · Mood Indigo 2025
+            </p>
+          </div>
+          {/* 04 · Production systems */}
+          <div className="col-span-3">
+            <p className="text-[10px] font-mono text-[#A1A1AA] uppercase tracking-[0.14em] mb-2">
+              production systems
+            </p>
+            <p className="text-2xl font-display font-700 text-92 leading-[1.08]">{live} Live</p>
+            <p className="mt-1 text-[11px] font-mono text-[#A1A1AA]">AI systems in production</p>
           </div>
         </div>
       </div>
