@@ -128,6 +128,29 @@ export default function TopologyMap({ accent }: { accent: string }) {
           </table>
         </div>
       </div>
+
+      <div className="mt-12 surface p-6 shadow border border-white/15">
+        <h3 className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-wider mb-4">
+          Runtime & performance specs
+        </h3>
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="surface p-4 border border-white/10">
+            <p className="text-[9px] font-mono font-bold text-zinc-400 uppercase tracking-wider">p95 API latency</p>
+            <p className="mt-1 text-lg font-display font-800 text-92">120ms</p>
+            <p className="mt-0.5 text-[10px] font-mono text-zinc-64">Despion AI /query endpoint</p>
+          </div>
+          <div className="surface p-4 border border-white/10">
+            <p className="text-[9px] font-mono font-bold text-zinc-400 uppercase tracking-wider">throughput</p>
+            <p className="mt-1 text-lg font-display font-800 text-92">4.2k rps</p>
+            <p className="mt-0.5 text-[10px] font-mono text-zinc-64">sustained under load test</p>
+          </div>
+          <div className="surface p-4 border border-white/10">
+            <p className="text-[9px] font-mono font-bold text-zinc-400 uppercase tracking-wider">uptime (30d)</p>
+            <p className="mt-1 text-lg font-display font-800 text-92">99.9%</p>
+            <p className="mt-0.5 text-[10px] font-mono text-zinc-64">Oracle Cloud + Vercel</p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

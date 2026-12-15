@@ -1,16 +1,24 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X, ExternalLink, Link } from 'lucide-react';
 import { type Project } from '@/data/profile';
+import { cn } from '@/lib/utils';
 
 interface ProjectDrawerProps {
   project: Project;
   onClose: () => void;
 }
 
+const TABS: Array<{ id: string; label: string }> = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'architecture', label: 'Architecture' },
+  { id: 'impact', label: 'Impact' },
+];
+
 export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
   const drawerRef = useRef<HTMLDivElement>(null);
+  const [tab, setTab] = useState<string>('overview');
 
   // Focus trap: move focus into drawer on open, restore on close.
   useEffect(() => {
@@ -30,7 +38,10 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
   }, [onClose]);
 
   const chips = project.tech.map((t) => (
-    <span key={t} className="rounded border border-white/20 px-2.5 py-1 text-[9px] font-mono font-bold text-zinc-100">
+    <span
+      key={t}
+      className="rounded border border-white/20 px-2.5 py-1 text-[9px] font-mono font-bold text-zinc-100"
+    >
       {t}
     </span>
   ));
@@ -44,83 +55,120 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
       />
       <div
         ref={drawerRef}
-        className="fixed right-0 top-0 bottom-0 z-50 w-full md:w-[480px] bg-[#111114] border border-white/15 shadow-2xl flex flex-col"
+        className="fixed right-0 top-0 bottom-0 z-50 w-full md:w-[520px] bg-[#111114] border border-white/15 shadow-2xl flex flex-col"
         role="dialog"
         aria-modal="true"
         aria-label={`${project.name} case study`}
       >
-        {/* Sticky header: stays above the scrollable content so the title/subtitle
-            can never be hidden underneath the close bar. */}
-        <div className="sticky top-0 z-20 p-6 flex items-center justify-between border-b border-white/15 bg-[#111114]/95 backdrop-blur-md">
-          <h2 className="text-xl font-display font-700 text-zinc-100">{project.name}</h2>
+        {/* Sticky header: title never hidden under scroll. */}
+        <div className="sticky top-0 z-20 p-6 border-b border-white/15 bg-[#111114]/95 backdrop-blur-md flex items-center justify-between">
+          <div>
+            <p className="text-[10px] font-mono font-bold text-[#A1A1AA] uppercase tracking-wider mb-1">
+              Case study
+            </p>
+            <h2 className="text-xl font-display font-700 text-[#FAFAFA] leading-tight">{project.name}</h2>
+          </div>
           <button
             onClick={onClose}
-            className="rounded p-1.5 text-zinc-400 hover:text-zinc-100 hover:bg-white/10 transition"
+            className="rounded p-1.5 text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/5 transition"
             aria-label="Close case study"
           >
             <X size={18} strokeWidth={2.5} />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-6 pt-16 pb-10">
-          <div className="space-y-5">
-            <div>
-              <p className="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider mb-2">
-                {project.status}
-              </p>
-              <p className="text-lg font-display font-700 text-zinc-100 leading-tight">
-                {project.tagline}
-              </p>
-              <p className="mt-4 text-zinc-300 text-lg leading-relaxed">
-                {project.detail}
-              </p>
-            </div>
 
-            <div className="border-t border-white/15 pt-5">
-              <h3 className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-wider mb-3">
-                architecture
+        {/* Tab bar. */}
+        <div className="flex border-b border-white/15 bg-[#111114]/90 backdrop-blur-md">
+          {TABS.map((t) => {
+            const active = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                onClick={() => setTab(t.id)}
+                className={cn(
+                  'px-6 py-4 text-[10px] font-mono font-bold uppercase tracking-wider transition-colors border-b-2',
+                  active
+                    ? 'text-[#FAFAFA] border-[#7C8CFF] bg-white/5'
+                    : 'text-[#A1A1AA] border-transparent hover:text-zinc-300 hover:bg-white/4'
+                )}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-6 pt-2 pb-10 space-y-6">
+          {tab === 'overview' && (
+            <div className="space-y-5">
+              <div>
+                <p className="text-[10px] font-mono font-bold text-[#A1A1AA] uppercase tracking-wider mb-2">
+                  {project.status}
+                </p>
+                <p className="text-lg font-display font-700 text-[#FAFAFA] leading-tight">
+                  {project.tagline}
+                </p>
+                <p className="mt-4 text-zinc-300 text-lg leading-relaxed">
+                  {project.detail}
+                </p>
+              </div>
+              <div className="border-t border-white/15 pt-5">
+                <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider mb-3">
+                  tech stack
+                </h3>
+                <div className="flex flex-wrap gap-2">{chips}</div>
+              </div>
+              <div className="border-t border-white/15 pt-5">
+                <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider mb-3">
+                  my role
+                </h3>
+                <p className="text-zinc-300 text-lg leading-relaxed">
+                  End-to-end ownership: designed the architecture, implemented the backend and
+                  deployment pipeline, and ran evaluation/monitoring in production.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {tab === 'architecture' && (
+            <div className="space-y-5">
+              <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider mb-3">
+                System architecture
               </h3>
               <ArchitectureDiagram project={project} />
             </div>
+          )}
 
-            <div className="border-t border-white/15 pt-5">
-              <h3 className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-wider mb-3">
-                tech stack
+          {tab === 'impact' && (
+            <div className="space-y-5">
+              <h3 className="text-xs font-mono font-bold text-[#A1A1AA] uppercase tracking-wider mb-3">
+                Key metrics
               </h3>
-              <div className="flex flex-wrap gap-2">{chips}</div>
-            </div>
-
-            {project.metrics && project.metrics.length > 0 && (
-              <div className="border-t border-white/15 pt-5">
-                <h3 className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-wider mb-3">
-                  key metrics
-                </h3>
+              {project.metrics && project.metrics.length > 0 ? (
                 <div className="grid grid-cols-2 gap-3">
                   {project.metrics.map((m) => (
-                    <div key={m.label} className="surface p-3 border border-white/10">
-                      <p className="text-[9px] font-mono font-bold text-zinc-400 uppercase tracking-wider">
+                    <div
+                      key={m.label}
+                      className="surface p-4 border border-white/10"
+                    >
+                      <p className="text-[9px] font-mono font-bold text-[#A1A1AA] uppercase tracking-wider">
                         {m.label}
                       </p>
-                      <p className="mt-0.5 text-lg font-display font-800 text-zinc-100">
+                      <p className="mt-0.5 text-lg font-display font-800 text-[#FAFAFA]">
                         {m.value}
                       </p>
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
-
-            <div className="border-t border-white/15 pt-5">
-              <h3 className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-wider mb-3">
-                my role
-              </h3>
-              <p className="text-zinc-300 text-lg leading-relaxed">
-                End-to-end ownership: designed the architecture, implemented the backend and
-                deployment pipeline, and ran evaluation/monitoring in production.
-              </p>
+              ) : (
+                <p className="text-zinc-400 text-sm font-mono">No published metrics for this project.</p>
+              )}
             </div>
-          </div>
+          )}
         </div>
-        <div className="border-t border-white/15 p-5 flex flex-col gap-3">
+
+        {/* Sticky action bar. */}
+        <div className="border-t border-white/15 p-6 flex flex-col gap-3 bg-[#111114]/80 backdrop-blur-md">
           <div className="flex gap-3">
             {project.liveUrl && (
               <a
@@ -144,7 +192,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
             )}
           </div>
           {!project.liveUrl && !project.repoUrl && (
-            <p className="text-[10px] font-mono text-zinc-400 text-center">
+            <p className="text-[10px] font-mono text-[#A1A1AA] text-center">
               No public links available for this project.
             </p>
           )}
@@ -155,59 +203,56 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
 }
 
 function ArchitectureDiagram({ project }: { project: Project }) {
-  // Simple SVG architecture diagram per project. Only Despion AI gets the RAG diagram;
-  // others get a generic stack flow. All text/strokes are high-contrast on dark.
   const isRag = project.id === 'despion-ai';
   return (
     <svg
       width="100%"
       height={isRag ? 320 : 200}
       viewBox="0 0 360 200"
-      className="text-zinc-300"
+      className="text-[#FAFAFA]"
     >
       <defs>
         <marker id="arrow" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
-          <polygon points="0 0, 10 3.5, 0 7" fill="#F4F4F5" />
+          <polygon points="0 0, 10 3.5, 0 7" fill="#FAFAFA" />
         </marker>
       </defs>
       {isRag ? (
         <>
-          <rect x="20" y="40" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="65" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">Upload</text>
-          <rect x="135" y="40" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="180" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">Chunk</text>
-          <rect x="250" y="40" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="295" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">Embed</text>
-          <line x1="110" y1="60" x2="135" y2="60" stroke="#F4F4F5" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
-          <line x1="225" y1="60" x2="250" y2="60" stroke="#F4F4F5" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
-          <rect x="20" y="110" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="65" y="135" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">pgvector</text>
-          <rect x="135" y="110" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="180" y="135" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">Gemini</text>
-          <line x1="110" y1="130" x2="135" y2="130" stroke="#F4F4F5" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
-          <line x1="225" y1="130" x2="250" y2="130" stroke="#F4F4F5" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
-          <rect x="20" y="150" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="65" y="175" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">Answer</text>
-          <line x1="110" y1="170" x2="135" y2="170" stroke="#F4F4F5" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
-          {/* cross links to show role filtering */}
-          <line x1="65" y1="80" x2="65" y2="110" stroke="#F4F4F5" strokeOpacity={0.4} strokeDasharray="4,3" />
-          <line x1="180" y1="80" x2="180" y2="110" stroke="#F4F4F5" strokeOpacity={0.4} strokeDasharray="4,3" />
-          <line x1="295" y1="80" x2="295" y2="110" stroke="#F4F4F5" strokeOpacity={0.4} strokeDasharray="4,3" />
+          <rect x="20" y="40" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="65" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">Upload</text>
+          <rect x="135" y="40" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="180" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">Chunk</text>
+          <rect x="250" y="40" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="295" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">Embed</text>
+          <line x1="110" y1="60" x2="135" y2="60" stroke="#FAFAFA" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
+          <line x1="225" y1="60" x2="250" y2="60" stroke="#FAFAFA" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
+          <rect x="20" y="110" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="65" y="135" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">pgvector</text>
+          <rect x="135" y="110" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="180" y="135" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">Gemini</text>
+          <line x1="110" y1="130" x2="135" y2="130" stroke="#FAFAFA" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
+          <line x1="225" y1="130" x2="250" y2="130" stroke="#FAFAFA" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
+          <rect x="20" y="150" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="65" y="175" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">Answer</text>
+          <line x1="110" y1="170" x2="135" y2="170" stroke="#FAFAFA" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
+          <line x1="65" y1="80" x2="65" y2="110" stroke="#FAFAFA" strokeOpacity={0.4} strokeDasharray="4,3" />
+          <line x1="180" y1="80" x2="180" y2="110" stroke="#FAFAFA" strokeOpacity={0.4} strokeDasharray="4,3" />
+          <line x1="295" y1="80" x2="295" y2="110" stroke="#FAFAFA" strokeOpacity={0.4} strokeDasharray="4,3" />
           <text x="65" y="100" textAnchor="middle" fontSize="9" fontFamily="monospace" fill="#A1A1AA" fontWeight="600">role-filtered</text>
         </>
       ) : (
         <>
-          <rect x="20" y="40" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="65" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">Frontend</text>
-          <rect x="135" y="40" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="180" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">FastAPI</text>
-          <rect x="250" y="40" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="295" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">Database</text>
-          <line x1="110" y1="60" x2="135" y2="60" stroke="#F4F4F5" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
-          <line x1="225" y1="60" x2="250" y2="60" stroke="#F4F4F5" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
-          <rect x="135" y="110" width="90" height="40" rx="6" fill="none" stroke="#F4F4F5" strokeOpacity={0.5} />
-          <text x="180" y="135" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#F4F4F5" fontWeight="600">Deploy</text>
-          <line x1="180" y1="80" x2="180" y2="110" stroke="#F4F4F5" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
+          <rect x="20" y="40" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="65" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">Frontend</text>
+          <rect x="135" y="40" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="180" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">FastAPI</text>
+          <rect x="250" y="40" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="295" y="65" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">Database</text>
+          <line x1="110" y1="60" x2="135" y2="60" stroke="#FAFAFA" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
+          <line x1="225" y1="60" x2="250" y2="60" stroke="#FAFAFA" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
+          <rect x="135" y="110" width="90" height="40" rx="6" fill="none" stroke="#FAFAFA" strokeOpacity={0.5} />
+          <text x="180" y="135" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#FAFAFA" fontWeight="600">Deploy</text>
+          <line x1="180" y1="80" x2="180" y2="110" stroke="#FAFAFA" strokeOpacity={0.6} strokeWidth={1.5} markerEnd="url(#arrow)" />
         </>
       )}
     </svg>

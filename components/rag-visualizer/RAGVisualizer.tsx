@@ -3,12 +3,11 @@
 import { useState } from 'react';
 
 const STEPS = [
-  { id: 'upload', label: 'Upload', detail: 'Documents are ingested per organization; multi-tenant isolation enforced at the API layer.' },
-  { id: 'chunk', label: 'Chunk', detail: 'Text is split into overlapping chunks so context stays within model limits.' },
-  { id: 'embed', label: 'Embed', detail: 'Local sentence-transformers convert chunks into vectors.' },
-  { id: 'store', label: 'Store', detail: 'Vectors go into PostgreSQL + pgvector, indexed for fast similarity search.' },
-  { id: 'retrieve', label: 'Retrieve', detail: "Semantic search returns the top-k chunks relevant to the query." },
-  { id: 'answer', label: 'Answer', detail: 'Google Gemini generates a citation-backed, role-filtered answer.' },
+  { id: 'ingest', label: 'Ingestion', detail: 'Documents are ingested per organization; multi-tenant isolation enforced at the API layer.' },
+  { id: 'chunk', label: 'Chunking / Embeddings', detail: 'Text is split into overlapping chunks and converted into vectors with local sentence-transformers.' },
+  { id: 'retrieve', label: 'pgvector Hybrid Retrieval', detail: 'Semantic + keyword search over PostgreSQL + pgvector returns the top-k relevant chunks.' },
+  { id: 'guard', label: 'RBAC Guard', detail: 'Role-based access control filters chunks so users only see documents their org/role permits.' },
+  { id: 'synthesize', label: 'Gemini Synthesis', detail: 'Google Gemini generates a citation-backed, role-filtered answer grounded in the retrieved chunks.' },
 ];
 
 export default function RAGVisualizer({ accent }: { accent: string }) {

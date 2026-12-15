@@ -5,6 +5,7 @@ import { Hero } from '@/components/hero/Hero';
 import { StickyTopNav } from '@/components/nav/StickyTopNav';
 import { ProofStrip } from '@/components/proof-strip/ProofStrip';
 import TopologyMap from '@/components/topology-map/TopologyMap';
+import EventLoopDebugger from '@/components/dev/EventLoopDebugger';
 import { BentoGrid } from '@/components/projects/bento-grid';
 import Pulse from '@/components/pulse/Pulse';
 import { type Mode } from '@/data/profile';
@@ -34,6 +35,7 @@ export default async function DevPage({
       <Hero />
       <ProofStrip />
       <TopologyMap accent={MODES[mode].accent} />
+      <EventLoopDebugger />
       <BentoGrid mode={mode} openProjectId={project} />
       <Pulse accent={MODES[mode].accent} />
     </>

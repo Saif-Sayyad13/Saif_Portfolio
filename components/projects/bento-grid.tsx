@@ -30,14 +30,15 @@ export function BentoGrid({ mode, openProjectId }: { mode: Mode; openProjectId?:
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {projects.map((project, i) => {
+          // Asymmetric bento: the lead project is a large 2x2 card, the rest
+          // alternate between 2-col and 1-col spans for a crafted layout.
           const isLead = i === 0;
+          const colSpan = isLead ? 2 : i % 3 === 0 ? 1 : 2;
+          const rowSpan = isLead ? 2 : i % 3 === 1 ? 2 : 1;
           return (
             <div
               key={project.id}
-              className={
-                'surface shadow' +
-                (isLead ? ' md:col-span-2 md:row-span-2' : ' md:col-span-2 md:row-span-1')
-              }
+              className={`surface shadow md:col-span-${colSpan} md:row-span-${rowSpan}`}
             >
               <ProjectCard project={project} accent={accent} open={project.id === openProjectId} />
             </div>

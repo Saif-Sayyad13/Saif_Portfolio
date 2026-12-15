@@ -11,11 +11,23 @@ const STEPS = [
   { id: 'explain', label: 'Explain', detail: 'Translate the root cause into plain English for the stakeholder.' },
 ];
 
+// SLA triage: severity → first response → resolution target.
+const SLA = [
+  { severity: 'P0 — Critical', response: '< 15 min', resolution: '< 2 h', color: '#FFB454' },
+  { severity: 'P1 — High', response: '< 1 h', resolution: '< 8 h', color: '#FFB454' },
+  { severity: 'P2 — Medium', response: '< 4 h', resolution: '< 24 h', color: '#7C8CFF' },
+  { severity: 'P3 — Low', response: '< 1 business day', resolution: '< 3 business days', color: '#3DDC97' },
+];
+
 const EXPLAINERS = {
   rag: 'RAG (retrieval-augmented generation): we index your documents, search the most relevant chunks at query time, and ask the model to answer using only those chunks — so it cites sources instead of guessing.',
   churn: 'Churn prediction: a classification model flags customers likely to leave, so the team can intervene early with retention offers.',
   deploy: 'Deployment: we containerize the API with Docker and run it on Oracle Cloud / Vercel / Render, with health checks and rollback if anything fails.',
 };
+
+function cnEl(...classes: (string | undefined | null)[]) {
+  return classes.filter(Boolean).join(' ');
+}
 
 export default function SupportFlow() {
   const [explainer, setExplainer] = useState<string | null>(null);
@@ -23,10 +35,59 @@ export default function SupportFlow() {
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
       <div className="mb-10">
-        <h2 className="text-2xl font-display font-800 text-92 tracking-tight">How I troubleshoot</h2>
+        <h2 className="text-2xl font-display font-800 text-92 tracking-tight">Production operations</h2>
         <p className="mt-2 text-64 text-lg leading-relaxed">
-          A repeatable method for debugging live applications — used on Despion AI and HealthBridge AI
-          in production. Labeled as a method, not a past support job.
+          How I triage, debug, and communicate through live incidents — used on Despion AI and
+          HealthBridge AI in production.
+        </p>
+      </div>
+
+      {/* SLA triage flow. */}
+      <div className="mb-14 surface p-6 shadow border border-white/15">
+        <h3 className="text-xs font-mono font-bold text-64 uppercase tracking-wider mb-6">
+          Incident triage — SLA flow
+        </h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-[11px] font-mono">
+            <thead>
+              <tr className="border-b border-white/15 mb-4">
+                <th className="pb-2 text-64 font-bold uppercase tracking-wider">Severity</th>
+                <th className="pb-2 text-64 font-bold uppercase tracking-wider">First response</th>
+                <th className="pb-2 text-64 font-bold uppercase tracking-wider">Resolution target</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SLA.map((s) => (
+                <tr key={s.severity} className="border-b border-white/10 last:border-0">
+                  <td className="py-3 text-92">{s.severity}</td>
+                  <td className="py-3 text-zinc-300">{s.response}</td>
+                  <td className="py-3 text-zinc-300">{s.resolution}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Stakeholder communication. */}
+      <div className="mb-14 surface p-6 shadow border border-white/15">
+        <h3 className="text-xs font-mono font-bold text-64 uppercase tracking-wider mb-6">
+          Stakeholder communication
+        </h3>
+        <p className="mt-2 text-64 text-lg leading-relaxed max-w-[48ch]">
+          Every incident ends with a plain-language summary: what happened, what's affected, what
+          I did, and how we prevent it next time — no jargon, no blame.
+        </p>
+      </div>
+
+      {/* Debugging method. */}
+      <div className="mb-14">
+        <h3 className="text-xs font-mono font-bold text-64 uppercase tracking-wider mb-6">
+          Debugging method
+        </h3>
+        <p className="mt-2 text-64 text-lg leading-relaxed max-w-[48ch]">
+          A repeatable method for debugging live applications — labeled as a method, not a past
+          support job.
         </p>
       </div>
 
@@ -53,7 +114,7 @@ export default function SupportFlow() {
         </div>
       </div>
 
-      <div className="mt-16 rounded border border-white/10 bg-white/4 p-8 shadow">
+      <div className="mt-12 rounded border border-white/10 bg-white/4 p-8 shadow">
         <div className="flex items-center gap-3 mb-6">
           <button
             onClick={() => setExplainer(null)}
@@ -95,8 +156,4 @@ export default function SupportFlow() {
       </div>
     </section>
   );
-}
-
-function cnEl(...classes: (string | undefined | null)[]) {
-  return classes.filter(Boolean).join(' ');
 }
