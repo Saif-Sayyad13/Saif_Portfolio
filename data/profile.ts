@@ -214,6 +214,28 @@ export const profile: Profile = {
       leadIn: ['dev', 'qa', 'support'],
       order: { 'ai-ml': 4, dev: 4, support: 3, qa: 5 },
     },
+    {
+      id: 'resumeforge',
+      name: 'ResumeForge',
+      tagline: 'Client-side résumé builder — live preview, 9 templates, PDF export',
+      description:
+        'A single-page résumé builder that runs entirely in the browser: type on the left, watch a real A4 preview on the right, download a sharp PDF.',
+      detail: `Problem: job seekers lose hours to document formatting, and most online résumé builders track users or lock PDF exports behind paywalls.
+
+Architecture: a zero-dependency, single-page client app — vanilla HTML/CSS/JS with an A4 page-pagination engine, 9 switchable templates (Aurora, Slate, Classic, Minimal, Executive, Elegant, Compact ATS, Bold, Timeline), undo/redo, autosave, dark mode, and JSON backup. html2canvas and jsPDF are bundled for offline use; PDF export renders at 3× resolution with a hidden selectable text layer and clickable links, so the output is recruiter- and ATS-friendly.
+
+Impact: build, preview, and download a polished résumé entirely in the browser, with nothing uploaded anywhere — works fully offline, on desktop and phones.`,
+      status: 'Live',
+      liveUrl: undefined,
+      repoUrl: 'https://github.com/Saif-Sayyad13/Resume_Forge',
+      tech: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'html2canvas', 'jsPDF', 'Node.js'],
+      leadIn: ['dev', 'ai-ml'],
+      order: { 'ai-ml': 5, dev: 5, support: 5, qa: 5 },
+      metrics: [
+        { label: 'Templates', value: '9' },
+        { label: 'Build step', value: 'None' },
+      ],
+    },
   ],
   skills: [
     { area: 'AI / ML', skills: ['TensorFlow', 'OpenCV', 'Python', 'Google Gemini', 'Groq', 'Jupyter', 'Google Colab'], emphasizeIn: ['ai-ml', 'qa'] },

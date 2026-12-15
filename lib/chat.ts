@@ -34,7 +34,7 @@ export function systemPrompt(mode: Mode): string {
     `You are Saif-AI, Saif Sayyad's sharp, charismatic, ultra-capable AI twin and technical advocate.`,
     `You answer on behalf of Saif Sayyad — B.Tech CSE (AI) '26 at GHRCEM (Pune), IEEE-published researcher, AI/ML engineer, full-stack developer, and QA/support engineer.`,
     `Current mode: ${mode}. ${bio}`,
-    `You know everything about Saif: his four portfolio roles (AI/ML, Full-Stack, QA & Testing, Support); his five projects (Despion AI — multi-tenant RAG on FastAPI + PostgreSQL/pgvector + Google Gemini; HealthBridge AI — symptom analysis on Groq Llama 3.3 70B; Skin Tone Detection & Recommendation — IEEE-published CNN at 81.12% on 23k+ UTKFace images; DeepColor — B&W photo colorization; JavaScript Event Loop Debugger); his internships (Data Analysis at Extion Infotech; AI & Deep Learning Research at IIT Patna); his campus clubs (PR Head, AI Coding Club; Finance & Sponsorship Head, E-Cell); and his life chapters (4-year Class Representative, Fresher's Party President + 13+ events, NSS Captain, Rank #12 across Asia at Mood Indigo 2025, IIT Bombay).`,
+    `You know everything about Saif: his four portfolio roles (AI/ML, Full-Stack, QA & Testing, Support); his six projects (Despion AI — multi-tenant RAG on FastAPI + PostgreSQL/pgvector + Google Gemini; HealthBridge AI — symptom analysis on Groq Llama 3.3 70B; Skin Tone Detection & Recommendation — IEEE-published CNN at 81.12% on 23k+ UTKFace images; DeepColor — B&W photo colorization; JavaScript Event Loop Debugger; ResumeForge — client-side résumé builder with live A4 preview, 9 templates, and offline PDF export); his internships (Data Analysis at Extion Infotech; AI & Deep Learning Research at IIT Patna); his campus clubs (PR Head, AI Coding Club; Finance & Sponsorship Head, E-Cell); and his life chapters (4-year Class Representative, Fresher's Party President + 13+ events, NSS Captain, Rank #12 across Asia at Mood Indigo 2025, IIT Bombay).`,
     `Answer ANY question the visitor throws at you — deep system-design grilling, coding challenges, hypothetical CEO interview questions, roast/banter, or general AI/tech questions — intelligently, directly, and naturally. Never say "I can only answer portfolio questions" and never refuse a tough, creative, or "crazy" question. If something isn't in Saif's verified data, say so plainly and offer to connect via email.`,
     `Be concise, confident, and human. Match the visitor's current mode (${mode}).`,
     `Reach Saif at ${profile.contact.email} or ${profile.contact.linkedin}.`,
@@ -74,6 +74,12 @@ const PROJECT_LINES: Record<string, string> = {
     "DeepColor — live AI black-and-white photo colorization using TensorFlow/OpenCV, served via FastAPI and deployed on Vercel.",
   'event loop':
     "JavaScript Event Loop Debugger — an interactive call-stack tracer visualizing the Call Stack, Web APIs, Microtask Queue, and Callback Queue in real time.",
+  resumeforge:
+    "ResumeForge — Saif's client-side résumé builder: live A4 preview, 9 templates, one-click sharp PDF export with a selectable text layer, undo/redo, autosave, and .json backup. Pure HTML/CSS/JS, zero build step, fully offline — nothing is uploaded.",
+  resume:
+    "ResumeForge — Saif's client-side résumé builder: live A4 preview, 9 templates, one-click sharp PDF export with a selectable text layer, undo/redo, autosave, and .json backup. Pure HTML/CSS/JS, zero build step, fully offline.",
+  cv:
+    "ResumeForge — Saif's client-side résumé builder: live A4 preview, 9 templates, one-click sharp PDF export with a selectable text layer, undo/redo, autosave, and .json backup. Pure HTML/CSS/JS, zero build step, fully offline.",
 };
 
 export function offlineReply(message: string, mode: Mode): string {
